@@ -1,4 +1,4 @@
-// Configuration de l'année courante dans le footer
+﻿// Configuration de l'ann├®e courante dans le footer
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Menu Mobile Toggle
