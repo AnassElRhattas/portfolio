@@ -11,12 +11,12 @@ const Contact = () => {
         <div className="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-secondary">
           <Send className="w-8 h-8" />
         </div>
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">Prêt à collaborer ?</h2>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">Parlez-moi de votre projet</h2>
         <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-          Je suis actuellement ouvert à de nouvelles opportunités. Que vous ayez une question, un projet en tête, ou que vous souhaitiez simplement dire bonjour, je ferai de mon mieux pour vous répondre !
+          Vous avez une idée ou un besoin spécifique pour votre entreprise ? Contactez-moi pour discuter de vos objectifs et découvrir comment nous pouvons les atteindre ensemble.
         </p>
         <a href="mailto:anasselrhattas7@gmail.com" className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold rounded-full bg-secondary text-white hover:bg-opacity-90 shadow-lg shadow-secondary/30 transition transform hover:-translate-y-1 mb-8">
-          Dites Bonjour <span className="ml-2">👋</span>
+          Discuter de votre projet <span className="ml-2">🚀</span>
         </a>
         
         <div className="pt-8 border-t border-gray-100 flex flex-col md:flex-row items-center justify-center gap-6">

@@ -50,11 +50,19 @@ const ProjectDetail = () => {
               {project.shortDescription}
             </p>
             {project.gallery && project.gallery.length > 0 && (
-              <img 
-                src={project.gallery[0]} 
-                alt={`${project.title} App`} 
-                className="w-full rounded-2xl shadow-2xl border border-gray-100" 
-              />
+              <div className="mb-10 text-left">
+                <img 
+                  src={typeof project.gallery[0] === 'object' ? project.gallery[0].url : project.gallery[0]} 
+                  alt={`${project.title} App`} 
+                  className="w-full rounded-2xl shadow-2xl border border-gray-100" 
+                />
+                {typeof project.gallery[0] === 'object' && project.gallery[0].description && (
+                  <div className="mt-6 bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+                    <h3 className="text-lg font-bold text-gray-800 mb-2">À propos de cet écran</h3>
+                    <p className="text-gray-600 leading-relaxed">{project.gallery[0].description}</p>
+                  </div>
+                )}
+              </div>
             )}
           </motion.div>
         </header>
@@ -74,6 +82,17 @@ const ProjectDetail = () => {
                   </p>
                 </div>
                 
+                {project.clientValue && (
+                  <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded-r-xl">
+                    <h3 className="text-lg font-bold text-emerald-800 mb-2 flex items-center">
+                      <i className="fas fa-chart-line mr-2"></i> Impact & Valeur Client
+                    </h3>
+                    <p className="text-emerald-700">
+                      {project.clientValue}
+                    </p>
+                  </div>
+                )}
+                
                 <div>
                   <h2 className="text-2xl font-bold mb-4 flex items-center">
                     <i className="fas fa-star text-secondary mr-3"></i> Fonctionnalités Clés
@@ -92,18 +111,36 @@ const ProjectDetail = () => {
 
                 {project.gallery && project.gallery.length > 1 && (
                   <div>
-                    <h2 className="text-2xl font-bold mb-4 flex items-center">
-                      <i className="fas fa-images text-secondary mr-3"></i> Galerie
+                    <h2 className="text-2xl font-bold mb-6 flex items-center">
+                      <i className="fas fa-images text-secondary mr-3"></i> Galerie & Fonctionnalités
                     </h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {project.gallery.slice(1).map((img, idx) => (
-                        <img 
-                          key={idx} 
-                          src={img} 
-                          alt={`Screenshot ${idx + 1}`} 
-                          className="rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition w-full object-cover" 
-                        />
-                      ))}
+                    <div className="flex flex-col gap-10">
+                      {project.gallery.slice(1).map((item, idx) => {
+                        const isObject = typeof item === 'object' && item !== null;
+                        const imgSrc = isObject ? item.url : item;
+                        const imgDesc = isObject ? item.description : null;
+
+                        return (
+                          <div key={idx} className="flex flex-col overflow-hidden bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
+                            <div className="bg-gray-50 border-b border-gray-100">
+                              <img 
+                                src={imgSrc} 
+                                alt={`Screenshot ${idx + 2}`} 
+                                className="w-full h-auto object-cover max-h-[600px] object-top" 
+                              />
+                            </div>
+                            {imgDesc && (
+                              <div className="p-6">
+                                <h3 className="text-lg font-bold text-gray-800 mb-2 flex items-center">
+                                  <i className="fas fa-search-plus text-secondary mr-2 text-sm"></i> 
+                                  Analyse de l'écran
+                                </h3>
+                                <p className="text-gray-600 leading-relaxed">{imgDesc}</p>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 )}

@@ -1,37 +1,37 @@
 import Section from './Section';
-import { Monitor, Server, Database, Wrench } from 'lucide-react';
+import { Monitor, ShoppingCart, Database, Rocket } from 'lucide-react';
 
 const Skills = () => {
-  const skillCategories = [
+  const serviceCategories = [
     {
-      title: 'Frontend Development',
+      title: 'Développement Sur Mesure',
       icon: <Monitor className="w-8 h-8 text-secondary mb-4" />,
-      skills: ['React.js', 'JavaScript (ES6+)', 'Tailwind CSS', 'Alpine.js', 'HTML5 / CSS3', 'Bootstrap']
+      skills: ['Applications Web & Mobiles', 'Interfaces intuitives (UI/UX)', 'Performance & Rapidité', 'Tech: React, Tailwind CSS']
     },
     {
-      title: 'Backend Development',
-      icon: <Server className="w-8 h-8 text-secondary mb-4" />,
-      skills: ['Laravel (PHP)', 'Django (Python)', 'Node.js', 'WebSockets / Channels', 'RESTful APIs']
+      title: 'Solutions E-commerce',
+      icon: <ShoppingCart className="w-8 h-8 text-secondary mb-4" />,
+      skills: ['Boutiques en ligne optimisées', 'Gestion des commandes (WhatsApp)', 'Tableaux de bord (POS)', 'Vente multi-canal']
     },
     {
-      title: 'Base de Données',
+      title: 'Outils de Gestion (SaaS)',
       icon: <Database className="w-8 h-8 text-secondary mb-4" />,
-      skills: ['MySQL', 'PostgreSQL', 'Redis', 'Firebase (Firestore)']
+      skills: ['Systèmes ERP (ex: AgriZeri)', 'Plateformes RH', 'Génération de factures & PDF', 'Tech: Laravel, MySQL']
     },
     {
-      title: 'Outils & DevOps',
-      icon: <Wrench className="w-8 h-8 text-secondary mb-4" />,
-      skills: ['Git & GitHub', 'Docker', 'Postman', 'Figma', 'Méthodes Agiles']
+      title: 'Innovation & Conseil',
+      icon: <Rocket className="w-8 h-8 text-secondary mb-4" />,
+      skills: ['Intégration d\'IA', 'Architecture Cloud (Firebase)', 'Déploiement & Maintenance', 'Accompagnement de A à Z']
     }
   ];
 
   return (
-    <Section id="skills" className="bg-white relative overflow-hidden" title="Ce que je maîtrise" subtitle="Compétences">
+    <Section id="skills" className="bg-white relative overflow-hidden" title="Comment je peux vous aider" subtitle="Mes Services">
       {/* Background decoration */}
       <div className="absolute top-[20%] left-[-5%] w-[300px] h-[300px] bg-secondary/5 rounded-full mix-blend-multiply filter blur-3xl"></div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        {skillCategories.map((category, index) => (
+        {serviceCategories.map((category, index) => (
           <div key={index} className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-secondary transition-all hover:shadow-md group">
             <div className="transform group-hover:scale-110 transition-transform duration-300">
               {category.icon}
@@ -39,9 +39,9 @@ const Skills = () => {
             <h4 className="text-xl font-bold mb-4 text-dark">{category.title}</h4>
             <ul className="space-y-3">
               {category.skills.map((skill, idx) => (
-                <li key={idx} className="flex items-center text-gray-600">
-                  <span className="w-2 h-2 bg-secondary rounded-full mr-3 opacity-70"></span>
-                  {skill}
+                <li key={idx} className="flex items-start text-gray-600">
+                  <span className="w-2 h-2 bg-secondary rounded-full mr-3 mt-2 flex-shrink-0 opacity-70"></span>
+                  <span className="leading-tight">{skill}</span>
                 </li>
               ))}
             </ul>

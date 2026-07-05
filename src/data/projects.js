@@ -8,7 +8,89 @@ export const projects = [
     icon: 'tractor', // Can map to Lucide Tractor
     headerLabel: 'Gestion Agricole',
     heroImage: '/assets/logo.png', // Fallback or real image
-    gallery: [],
+    clientValue: 'Digitalisation complète ayant permis de réduire le temps de gestion administrative de 40% et d\'éviter les erreurs de suivi de stock.',
+    gallery: [
+      {
+        url: '/assets/agrizeri/1.png',
+        description: "Page d'authentification pour les administrateurs. Elle offre un accès sécurisé au tableau de bord avec une interface épurée et moderne, mettant en valeur l'identité visuelle d'Agri Zeri et offrant une expérience de connexion simple et sécurisée."
+      },
+      {
+        url: '/assets/agrizeri/2.png',
+        description: "Interface de connexion dédiée aux vendeurs (Point de Vente). Un système d'authentification rapide par code PIN numérique permet aux caissiers d'accéder instantanément à leur session sans friction, optimisant ainsi le flux de travail."
+      },
+      {
+        url: '/assets/agrizeri/3.png',
+        description: "Tableau de bord complet offrant une vue globale sur l'activité. Il affiche des indicateurs clés (Chiffre d'affaires, Créances, Valeur du stock, Alertes de stock) ainsi que des graphiques interactifs illustrant l'évolution des ventes et la répartition des méthodes de paiement en temps réel."
+      },
+      {
+        url: '/assets/agrizeri/4.png',
+        description: "Formulaire de création d'un nouveau produit. L'interface claire et structurée permet de saisir facilement les informations essentielles telles que le nom, le numéro d'homologation, les dates de production/expiration, les prix d'achat et de vente, ainsi que la quantité initiale."
+      },
+      {
+        url: '/assets/agrizeri/5.png',
+        description: "Vue détaillée de l'historique des mouvements de stock. Cette liste permet aux gérants de consulter toutes les entrées de marchandises avec des informations précises sur la date, le fournisseur, le type, la quantité d'articles et le montant total pour une traçabilité parfaite et une gestion des stocks optimisée."
+      },
+      {
+        url: '/assets/agrizeri/6.png',
+        description: "Gestion des caisses : Vue d'ensemble des différents points de vente et gestion du stock séparé pour chaque vendeur."
+      },
+      {
+        url: '/assets/agrizeri/7.png',
+        description: "Interface d'ajout d'un nouveau stock avec module de téléchargement pour joindre directement le scan de la facture."
+      },
+      {
+        url: '/assets/agrizeri/8.png',
+        description: "Suivi des bons de commande adressés aux fournisseurs, incluant les statuts d'attente et les montants estimés."
+      },
+      {
+        url: '/assets/agrizeri/9.png',
+        description: "Registre des ventes de caisse avec le détail des modes de règlement et actions rapides (retour, reçu, note)."
+      },
+      {
+        url: '/assets/agrizeri/10.png',
+        description: "Tableau de bord de la gestion des factures pour suivre facilement les paiements en attente et les jours de retard."
+      },
+      {
+        url: '/assets/agrizeri/11.png',
+        description: "Module de gestion des chèques assurant un suivi détaillé des statuts et des dates de couverture."
+      },
+      {
+        url: '/assets/agrizeri/12.png',
+        description: "Aperçu détaillé d'une facture générée automatiquement au format A4, prête à être imprimée ou envoyée au client."
+      },
+      {
+        url: '/assets/agrizeri/13.png',
+        description: "Fiche de traçabilité d'un chèque, permettant de lier son origine (client) à son utilisation finale (fournisseur)."
+      },
+      {
+        url: '/assets/agrizeri/14.png',
+        description: "Annuaire de gestion des fournisseurs regroupant les informations de contact et les adresses des partenaires."
+      },
+      {
+        url: '/assets/agrizeri/15.png',
+        description: "Formulaire d'enregistrement d'un nouveau fournisseur incluant les identifiants légaux et fiscaux de la société."
+      },
+      {
+        url: '/assets/agrizeri/16.png',
+        description: "Répertoire des clients permettant d'identifier rapidement le nombre de ventes associées à chaque profil."
+      },
+      {
+        url: '/assets/agrizeri/17.png',
+        description: "Création rapide d'un nouveau profil client pour fluidifier le processus lors du passage en caisse."
+      },
+      {
+        url: '/assets/agrizeri/18.png',
+        description: "Paramétrage du système : Configuration des seuils d'alerte de stock et de la méthode de valorisation (PUMP/FIFO)."
+      },
+      {
+        url: '/assets/agrizeri/19.png',
+        description: "Personnalisation des tickets de caisse : Ajout de logo, modification de l'en-tête et aperçu réel de l'impression."
+      },
+      {
+        url: '/assets/agrizeri/20.png',
+        description: "Paramétrage avancé du modèle de facture officielle A4 avec personnalisation des coordonnées et activités de l'entreprise."
+      }
+    ],
     features: [
       { title: 'Gestion des Stocks', desc: 'Suivi en temps réel des produits agricoles et alertes de rupture.' },
       { title: 'Facturation & Chèques', desc: 'Création de factures et suivi précis des paiements par chèque.' },
@@ -28,6 +110,7 @@ export const projects = [
     icon: 'bot', // Can map to Lucide Bot
     headerLabel: 'Innovation & IA',
     heroImage: '/assets/hackathon_hero.jpg', // placeholder
+    clientValue: 'Preuve de concept démontrant comment l\'automatisation par l\'IA peut accélérer les processus internes d\'une entreprise.',
     gallery: [],
     features: [
       { title: 'Assistant IA Intelligent', desc: 'Un service d\'Intelligence Artificielle qui accompagne l\'utilisateur et automatise des tâches complexes.' },
@@ -48,6 +131,7 @@ export const projects = [
     icon: 'message-circle', 
     headerLabel: 'Real-Time Messaging',
     heroImage: '/assets/chatapp/home.png',
+    clientValue: 'Amélioration de la communication interne avec une solution sécurisée, rapide et personnalisable, indépendante des plateformes publiques.',
     gallery: [
       '/assets/chatapp/home.png',
       '/assets/chatapp/signup.png',
@@ -80,6 +164,7 @@ export const projects = [
     icon: 'users',
     headerLabel: 'Gestion Sportive',
     heroImage: '/assets/taekwondo_hero.jpg',
+    clientValue: 'Automatisation de la gestion des cotisations et des membres, permettant au club de se concentrer à 100% sur le volet sportif.',
     gallery: [],
     features: [
       { title: 'Gestion des Membres', desc: 'Suivi complet des inscriptions et profils des athlètes.' },
@@ -100,6 +185,7 @@ export const projects = [
     icon: 'shopping-cart',
     headerLabel: 'E-commerce',
     heroImage: '/assets/hamidstore/1.png',
+    clientValue: 'Augmentation du taux de conversion grâce à la fluidité de commande via WhatsApp et gestion centralisée des stocks en temps réel.',
     gallery: [
       '/assets/hamidstore/1.png',
       '/assets/hamidstore/2.png',
@@ -134,6 +220,7 @@ export const projects = [
     icon: 'briefcase',
     headerLabel: 'Ressources Humaines',
     heroImage: '/assets/platform_hero.jpg',
+    clientValue: 'Centralisation des processus RH, réduisant drastiquement les échanges papier et fluidifiant les validations de congés et plannings.',
     gallery: [],
     features: [
       { title: 'Portail RH Centralisé', desc: 'Espace unique pour toute l\'administration du personnel.' },

@@ -45,7 +45,7 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
             >
-              Développeur Full-Stack & Mobile passionné. Je conçois des solutions digitales modernes, performantes et centrées sur l'utilisateur.
+              Je transforme vos idées en applications performantes. J'accompagne les entreprises dans leur digitalisation avec des solutions web et mobiles sur mesure.
             </motion.p>
             
             <motion.div 
@@ -58,7 +58,7 @@ const Hero = () => {
                 Voir mes projets <ArrowRight className="ml-2 w-5 h-5" />
               </a>
               <a href="#contact" className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold rounded-full bg-white text-gray-700 border border-gray-200 hover:border-secondary hover:text-secondary shadow-sm transition transform hover:-translate-y-1">
-                Me contacter
+                Démarrer un projet
               </a>
             </motion.div>
             
