@@ -7,7 +7,7 @@ export const projects = [
     tags: ['React', 'Laravel', 'Tailwind CSS', 'MySQL'],
     icon: 'tractor', // Can map to Lucide Tractor
     headerLabel: 'Gestion Agricole',
-    heroImage: '/assets/logo.png', // Fallback or real image
+    heroImage: '/assets/agrizeri/banner.png', // L'image de la bannière ajoutée par l'utilisateur
     clientValue: 'Digitalisation complète ayant permis de réduire le temps de gestion administrative de 40% et d\'éviter les erreurs de suivi de stock.',
     gallery: [
       {

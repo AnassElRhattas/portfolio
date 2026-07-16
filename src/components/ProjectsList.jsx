@@ -26,9 +26,15 @@ const ProjectsList = () => {
               to={`/projects/${project.id}`} 
               className="project-card bg-white rounded-2xl overflow-hidden border border-gray-100 flex flex-col group transition-colors relative"
             >
-              <div className="h-48 bg-gray-100 flex items-center justify-center relative overflow-hidden">
-                <div className={`absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-50 opacity-80 group-hover:from-secondary/20 group-hover:to-secondary/5 transition-colors`}></div>
-                <Icon className="w-16 h-16 text-gray-400 group-hover:text-secondary relative z-10 transition-transform duration-300 transform group-hover:scale-110" />
+              <div className="bg-gray-50 flex items-center justify-center relative overflow-hidden">
+                {project.heroImage && !project.heroImage.includes('logo.png') && !project.heroImage.includes('_hero.jpg') ? (
+                  <img src={project.heroImage} alt={project.title} className="w-full h-auto object-contain transition-transform duration-300 transform group-hover:scale-105" />
+                ) : (
+                  <div className="w-full h-48 flex items-center justify-center relative">
+                    <div className={`absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-50 opacity-80 group-hover:from-secondary/20 group-hover:to-secondary/5 transition-colors`}></div>
+                    <Icon className="w-16 h-16 text-gray-400 group-hover:text-secondary relative z-10 transition-transform duration-300 transform group-hover:scale-110" />
+                  </div>
+                )}
               </div>
               <div className="p-6 flex-grow flex flex-col">
                 <h4 className="text-xl font-bold mb-2 group-hover:text-secondary transition-colors flex items-center justify-between">
