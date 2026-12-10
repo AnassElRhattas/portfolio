@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { FolderGit2, ExternalLink } from 'lucide-react';
 import { projects } from '../data/projects';
 import Footer from '../components/Footer';
 
@@ -193,9 +194,20 @@ const ProjectDetail = () => {
 
                     <hr className="border-gray-200" />
                     
-                    <a href="https://github.com/AnassElRhattas" target="_blank" rel="noreferrer" className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-dark text-white rounded-xl hover:bg-gray-800 transition font-medium">
-                      <i className="fab fa-github"></i> Code Source
-                    </a>
+                    {project.githubUrl ? (
+                      <a href={project.githubUrl} target="_blank" rel="noreferrer" className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-dark text-white rounded-xl hover:bg-gray-800 transition font-medium">
+                        <FolderGit2 className="w-5 h-5" /> Code Source sur GitHub
+                      </a>
+                    ) : (
+                      <p className="w-full text-center px-4 py-3 bg-gray-100 text-gray-500 rounded-xl font-medium text-sm">
+                        Projet client — code source privé
+                      </p>
+                    )}
+                    {project.liveUrl && (
+                      <a href={project.liveUrl} target="_blank" rel="noreferrer" className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-secondary text-white rounded-xl hover:bg-opacity-90 transition font-medium">
+                        <ExternalLink className="w-5 h-5" /> Voir la démo en ligne
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

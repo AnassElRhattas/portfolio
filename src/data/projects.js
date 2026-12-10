@@ -102,28 +102,124 @@ export const projects = [
     }
   },
   {
-    id: 'hackathon',
-    title: 'Hackathon Project',
-    shortDescription: 'Plateforme innovante développée lors d\'un Hackathon avec intégration d\'Intelligence Artificielle et génération de codes QR.',
-    description: 'Ce projet innovant est né lors d\'un Hackathon, démontrant ma capacité à concevoir rapidement des solutions créatives sous pression. L\'application offre aux utilisateurs une expérience enrichie grâce à l\'Intelligence Artificielle, capable d\'analyser des données ou de générer du contenu de manière autonome. Elle inclut également un système de codes QR intelligent pour faciliter l\'accès instantané aux informations depuis n\'importe quel smartphone.',
-    tags: ['Laravel', 'Docker', 'AI API', 'MySQL'],
-    icon: 'bot', // Can map to Lucide Bot
-    headerLabel: 'Innovation & IA',
-    heroImage: '/assets/hackathon_hero.jpg', // placeholder
-    clientValue: 'Preuve de concept démontrant comment l\'automatisation par l\'IA peut accélérer les processus internes d\'une entreprise.',
+    id: 'lostfinder',
+    title: 'LostFinder',
+    githubUrl: 'https://github.com/AnassElRhattas/LostFinder',
+    shortDescription: 'Plateforme d\'objets perdus et retrouvés qui rapproche automatiquement une déclaration de perte d\'un objet trouvé grâce à un service de matching en Python (analyse de texte et d\'image).',
+    description: 'LostFinder est une plateforme d\'objets perdus et retrouvés qui rapproche automatiquement une déclaration de perte d\'un objet trouvé grâce à un service de matching en Python (analyse de texte et d\'image). Backend API Laravel, interface React et orchestration complète sous Docker Compose (MySQL, backend, service IA, frontend) : une architecture en trois langages, pensée comme un vrai produit.',
+    tags: ['Laravel', 'React', 'Python', 'Docker'],
+    icon: 'search',
+    headerLabel: 'Matching intelligent',
+    heroImage: '',
+    clientValue: 'Un sujet original traité avec une vraie architecture distribuée : API, front et service de matching conteneurisés et testés.',
     gallery: [],
     features: [
-      { title: 'Assistant IA Intelligent', desc: 'Un service d\'Intelligence Artificielle qui accompagne l\'utilisateur et automatise des tâches complexes.' },
-      { title: 'Génération de Codes QR', desc: 'Création instantanée de codes QR scannables pour un partage rapide de l\'information.' },
-      { title: 'Plateforme Accessible', desc: 'Une interface facile à prendre en main, rapide et toujours disponible.' }
+      { title: 'Matching automatique', desc: 'Rapprochement perte / objet trouvé par analyse de texte et d\'image (Python).' },
+      { title: 'Architecture Docker', desc: '4 services orchestrés par Docker Compose : MySQL, backend, service IA, frontend.' },
+      { title: 'Notifications WhatsApp', desc: 'Service d\'alerte intégré au backend Laravel.' }
     ],
     techStack: {
-      backend: ['Laravel', 'MySQL', 'Docker'],
-      integration: ['API REST', 'Service IA']
+      frontend: ['React', 'Vite', 'Tailwind CSS'],
+      backend: ['Laravel (API)', 'MySQL 8'],
+      integration: ['Python (matching)', 'Docker Compose', 'WhatsApp']
+    }
+  },
+  {
+    id: 'jobpilot',
+    title: 'JobPilot AI',
+    githubUrl: 'https://github.com/AnassElRhattas/JobPilot_Ai',
+    shortDescription: 'Agent de recherche de stages qui collecte des offres, les analyse avec l\'IA et génère des e-mails de candidature personnalisés, avec validation humaine obligatoire avant tout envoi.',
+    description: 'JobPilot AI est un agent de recherche de stages qui collecte des offres, les analyse avec l\'IA et génère des e-mails de candidature personnalisés, avec validation humaine obligatoire avant tout envoi. Backend FastAPI, frontend React, base MySQL et intégration Gmail en OAuth 2.0 avec PKCE : aucun e-mail n\'est jamais envoyé automatiquement, l\'humain valide toujours.',
+    tags: ['FastAPI', 'React', 'IA', 'MySQL'],
+    icon: 'bot',
+    headerLabel: 'IA & Automatisation',
+    heroImage: '',
+    clientValue: 'Automatisation de la recherche de stage avec garde-fou humain : déduplication des offres, e-mails sur mesure, envoi uniquement après validation.',
+    gallery: [],
+    features: [
+      { title: 'Collecte & déduplication', desc: 'Scrapers d\'offres avec service de déduplication.' },
+      { title: 'Génération IA', desc: 'E-mails de candidature personnalisés par IA (Ollama/Gemma, Gemini).' },
+      { title: 'Validation humaine', desc: 'Aucun envoi automatique : chaque e-mail est relu et validé avant départ.' },
+      { title: 'Gmail OAuth 2.0', desc: 'Connexion sécurisée à Gmail avec PKCE.' }
+    ],
+    techStack: {
+      frontend: ['React 18', 'Vite', 'Tailwind CSS'],
+      backend: ['Python 3.11', 'FastAPI', 'SQLAlchemy', 'MySQL'],
+      integration: ['Gmail API (OAuth 2.0)', 'IA (Ollama / Gemini)']
+    }
+  },
+  {
+    id: 'ministore',
+    title: 'MiniStore',
+    githubUrl: 'https://github.com/AnassElRhattas/MiniStore',
+    shortDescription: 'Boutique en ligne complète : catalogue, panier persistant, commande sans compte, suivi de commande et espace administrateur en temps réel. React + TypeScript + Firebase, avec tests unitaires.',
+    description: 'MiniStore est une boutique en ligne complète : catalogue produits, panier persistant, commande sans compte, suivi de commande et espace administrateur (produits, commandes, statistiques) en temps réel. Frontend React + TypeScript, backend Firebase (Firestore, Auth, Storage, Cloud Functions), règles de sécurité et tests unitaires avec Vitest.',
+    tags: ['React', 'TypeScript', 'Firebase', 'Tests'],
+    icon: 'shopping-cart',
+    headerLabel: 'E-commerce',
+    heroImage: '',
+    clientValue: 'Un e-commerce moderne et testé, avec back-office temps réel et règles de sécurité Firebase.',
+    gallery: [],
+    features: [
+      { title: 'Parcours client complet', desc: 'Catalogue, panier persistant, commande sans compte et suivi.' },
+      { title: 'Espace administrateur', desc: 'Produits, commandes et statistiques en temps réel.' },
+      { title: 'Qualité', desc: 'TypeScript, tests Vitest et règles de sécurité Firestore/Storage.' }
+    ],
+    techStack: {
+      frontend: ['React 18', 'TypeScript', 'Tailwind CSS', 'Zustand'],
+      backend: ['Firebase (Firestore, Auth, Storage, Functions)'],
+      integration: ['Vitest', 'Stripe (intégration)']
+    }
+  },
+  {
+    id: 'evently',
+    title: 'Evently — Portail d\'événements',
+    githubUrl: 'https://github.com/AnassElRhattas/event-portal-cloud',
+    liveUrl: 'https://purple-water-06f1ea910.3.azurestaticapps.net',
+    shortDescription: 'Portail de découverte d\'événements (recherche, filtres, favoris) déployé en production sur Azure, avec une chaîne CI/CD complète : GitHub Actions, previews par pull request et branches protégées.',
+    description: 'Evently est un portail de découverte d\'événements : recherche, filtres combinés par catégorie et ville, tri par date ou prix, favoris persistants et simulation d\'inscription. Le vrai sujet du projet est sa chaîne CI/CD : GitHub Actions (lint, tests, build) et déploiement automatisé sur Azure Static Web Apps, avec environnements de prévisualisation par pull request (45+ PR mergées).',
+    tags: ['React', 'CI/CD', 'Azure', 'GitHub Actions'],
+    icon: 'calendar',
+    headerLabel: 'Front & DevOps',
+    heroImage: '',
+    clientValue: 'Mon seul projet en production publique : il démontre une démarche DevOps complète, du code à la mise en ligne automatisée.',
+    gallery: [],
+    features: [
+      { title: 'Démo en ligne', desc: 'Application déployée sur Azure Static Web Apps, accessible publiquement.' },
+      { title: 'CI/CD GitHub Actions', desc: 'Lint, tests et build bloquants avant déploiement.' },
+      { title: 'Previews par PR', desc: 'Environnement de prévisualisation pour chaque pull request, branches protégées.' }
+    ],
+    techStack: {
+      frontend: ['React', 'Vite', 'Vitest'],
+      integration: ['GitHub Actions', 'Azure Static Web Apps', 'Git Flow']
+    }
+  },
+  {
+    id: 'tajwed',
+    title: 'WebSiteTajwed — E-learning',
+    githubUrl: 'https://github.com/AnassElRhattas/WebSiteTajwed',
+    shortDescription: 'Plateforme d\'apprentissage du Tajwid en ligne : modules, leçons et quiz avec suivi de progression et réussites, espace administrateur et espace élève, intégration d\'une API externe du Coran.',
+    description: 'WebSiteTajwed est une plateforme d\'apprentissage du Tajwid en ligne : modules, leçons et quiz avec suivi de progression, réussites (achievements) et ressources audio. Espace administrateur pour gérer les contenus et espace élève pour apprendre et mesurer ses progrès, avec intégration d\'une API externe du Coran (récupération de versets).',
+    tags: ['Laravel', 'MySQL', 'API externe'],
+    icon: 'book-open',
+    headerLabel: 'E-learning',
+    heroImage: '',
+    clientValue: 'Une vraie logique pédagogique : complétion de leçons, historique de quiz, progression et réussites côté élève.',
+    gallery: [],
+    features: [
+      { title: 'Parcours pédagogique', desc: 'Modules, leçons, quiz et suivi de progression.' },
+      { title: 'Réussites', desc: 'Système d\'achievements pour motiver les élèves.' },
+      { title: 'API Coran', desc: 'Intégration d\'une API externe pour afficher les versets des leçons.' }
+    ],
+    techStack: {
+      frontend: ['Blade', 'Tailwind CSS', 'Vite'],
+      backend: ['Laravel', 'MySQL'],
+      integration: ['API externe du Coran']
     }
   },
   {
     id: 'chatapp',
+    githubUrl: 'https://github.com/AnassElRhattas/AppChat',
     title: 'ChatApp',
     shortDescription: 'Application de messagerie instantanée en temps réel utilisant Django Channels et WebSockets.',
     description: 'ChatApp est une application de messagerie instantanée conçue pour connecter les utilisateurs de manière fluide et rapide. L\'objectif de ce projet est d\'offrir une expérience de discussion aussi réactive que les grandes applications du marché. Les utilisateurs peuvent voir instantanément qui est en ligne, envoyer et recevoir des messages sans aucun délai d\'attente, et bénéficier d\'une interface claire et sans distraction pour leurs échanges quotidiens.',
@@ -157,7 +253,8 @@ export const projects = [
   },
   {
     id: 'taekwondo',
-    title: 'Taekwondo Club Manager',
+    githubUrl: 'https://github.com/AnassElRhattas/SalleTaekwondo',
+    title: 'Salle de Taekwondo — Gestion de club sportif',
     shortDescription: 'Application de gestion pour un club de Taekwondo. Suivi des membres, passages de ceintures et paiements mensuels.',
     description: 'Cette application est le partenaire idéal pour les gérants de clubs sportifs souhaitant se libérer de la paperasse. Elle centralise toutes les informations essentielles : la liste des membres inscrits, leur progression (suivi des passages de ceintures) ainsi que le paiement de leurs cotisations. L\'outil génère automatiquement des reçus et des documents prêts à imprimer ou à envoyer par email, permettant au club de se concentrer sur l\'essentiel : l\'entraînement et l\'accompagnement des athlètes.',
     tags: ['Laravel', 'PDF Gen', 'MySQL', 'Bootstrap'],
@@ -213,6 +310,7 @@ export const projects = [
   },
   {
     id: 'platform-employe',
+    githubUrl: 'https://github.com/AnassElRhattas/GestionEmploye',
     title: 'Platform Employé',
     shortDescription: 'Application interne de gestion des ressources humaines pour le suivi et l\'administration des employés.',
     description: 'Cette plateforme a été pensée comme un véritable portail dédié aux ressources humaines. Elle permet aux entreprises de digitaliser et de centraliser toute la gestion de leur personnel. Fini les plannings papier complexes et les demandes de congés égarées : l\'outil offre un espace clair où la direction peut suivre les présences, valider les absences et organiser les emplois du temps. Les employés disposent, eux, d\'un accès simplifié pour consulter leurs plannings et interagir avec l\'administration en toute transparence.',
