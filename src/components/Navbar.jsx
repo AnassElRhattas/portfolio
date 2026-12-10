@@ -7,7 +7,6 @@ const navLinks = [
   { name: 'Accueil', id: 'hero' },
   { name: 'À Propos', id: 'about' },
   { name: 'Compétences', id: 'skills' },
-  { name: 'Parcours', id: 'resume' },
   { name: 'Projets', id: 'projects' },
   { name: 'Partenaires', id: 'clients' },
   { name: 'Contact', id: 'contact' },

@@ -4,7 +4,6 @@ import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import About from '../components/About';
 import Skills from '../components/Skills';
-import Resume from '../components/Resume';
 import ProjectsList from '../components/ProjectsList';
 import Clients from '../components/Clients';
 import Contact from '../components/Contact';
@@ -33,7 +32,6 @@ const Home = () => {
         <Hero />
         <About />
         <Skills />
-        <Resume />
         <ProjectsList />
         <Clients />
         <Contact />

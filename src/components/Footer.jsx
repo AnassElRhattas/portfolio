@@ -25,7 +25,6 @@ const Footer = () => {
               {[
                 { name: 'À Propos', id: 'about' },
                 { name: 'Compétences', id: 'skills' },
-                { name: 'Parcours', id: 'resume' },
                 { name: 'Projets', id: 'projects' },
                 { name: 'Contact', id: 'contact' },
               ].map((link) => (
