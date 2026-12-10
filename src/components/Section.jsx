@@ -18,12 +18,20 @@ const Section = ({ id, children, className = '', title, subtitle }) => {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            {subtitle && <h2 className="text-sm font-bold tracking-widest text-secondary uppercase mb-2">{subtitle}</h2>}
+            {subtitle && (
+              <span className="inline-block px-4 py-1.5 rounded-full bg-secondary/10 border border-secondary/20 text-xs font-bold tracking-widest text-secondary uppercase mb-4">
+                {subtitle}
+              </span>
+            )}
             {title && <h3 className="text-3xl md:text-4xl font-bold">{title}</h3>}
-            <div className="w-20 h-1 bg-secondary mx-auto mt-4 rounded-full"></div>
+            <div className="flex items-center justify-center gap-2 mt-5">
+              <span className="w-10 h-1 rounded-full bg-gradient-to-r from-transparent to-secondary"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              <span className="w-10 h-1 rounded-full bg-gradient-to-l from-transparent to-secondary"></span>
+            </div>
           </motion.div>
         )}
-        
+
         <motion.div
           ref={!title && !subtitle ? ref : null}
           initial={{ opacity: 0, y: 30 }}
