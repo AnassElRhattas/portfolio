@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, FileText, Mail, ChevronDown } from 'lucide-react';
 
 const stats = [
-  { value: '10', label: 'Projets' },
+  { value: '10+', label: 'Projets réalisés' },
   { value: '17', label: 'Dépôts GitHub' },
   { value: 'Master 2', label: 'Ingénierie Logicielle' },
 ];
@@ -31,10 +31,10 @@ const Hero = () => {
         initial={{ opacity: 0, y: 32 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, delay: 0.45 }}
-        className="relative z-10"
+        className="relative z-10 px-3 sm:px-6 pb-5 lg:pb-7"
       >
-        <div className="bg-transparent">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col xl:flex-row items-center gap-5 xl:gap-8">
+        <div className="max-w-6xl mx-auto bg-white rounded-[1.75rem] xl:rounded-full shadow-2xl shadow-emerald-900/15 ring-1 ring-gray-100">
+          <div className="px-4 sm:px-5 py-3 flex flex-col xl:flex-row items-center gap-4 xl:gap-6">
             {/* Badge + boutons */}
             <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 border border-secondary/40 text-secondary text-sm font-semibold whitespace-nowrap">
@@ -42,7 +42,7 @@ const Hero = () => {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
                 </span>
-                Stage PFE — dès janvier 2027
+                Stage PFE — Jan. 2027
               </span>
               <div className="flex gap-3">
                 <button
@@ -61,12 +61,12 @@ const Hero = () => {
             </div>
 
             {/* Chiffres clés */}
-            <div className="flex items-center divide-x divide-gray-400/50 mx-auto [text-shadow:0_1px_12px_rgba(255,255,255,0.95),0_0_4px_rgba(255,255,255,0.9)]">
+            <div className="flex items-center divide-x divide-gray-200 mx-auto">
               {stats.map((stat, i) => (
-                <div key={stat.label} className={`text-center ${i === 0 ? 'pr-7' : 'px-7'}`}>
-                  <div className="text-2xl font-extrabold text-dark leading-none">
+                <div key={stat.label} className={`text-center ${i === 0 ? 'pr-5' : 'px-5'}`}>
+                  <div className="text-[22px] font-extrabold text-dark leading-none whitespace-nowrap">
                     {stat.value}
-                    <span className="text-secondary">.</span>
+                    {!stat.value.endsWith('+') && <span className="text-secondary">.</span>}
                   </div>
                   <div className="text-xs text-gray-500 font-medium mt-1.5 whitespace-nowrap">{stat.label}</div>
                 </div>
