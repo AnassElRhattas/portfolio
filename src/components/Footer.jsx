@@ -11,7 +11,6 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <img src="/assets/logo.png" alt="Logo AE" className="h-11 w-11 object-contain bg-white rounded-xl p-1" />
               <span className="text-xl font-bold tracking-tighter text-white">EL RHATTAS<span className="text-secondary">.</span></span>
             </div>
             <p className="text-sm leading-relaxed text-gray-400">

@@ -52,90 +52,97 @@ const Navbar = () => {
   };
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'nav-glass py-3' : 'bg-transparent py-6'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          <Link to="/" className="flex items-center gap-2 group" aria-label="Retour à l'accueil">
-            <img
-              src="/assets/logo.png"
-              alt="Logo AE"
-              className={`object-contain mix-blend-multiply transition-all duration-300 group-hover:scale-110 ${scrolled ? 'h-11 w-11' : 'h-14 w-14 scale-110'}`}
-            />
-            <span className="text-2xl font-bold tracking-tighter text-dark ml-1">EL RHATTAS<span className="text-secondary">.</span></span>
+    <header className="fixed top-0 inset-x-0 z-50">
+      {/* Menu flottant en pilule de verre, intégré à l'image héros */}
+      <nav
+        className={`relative w-full border-b backdrop-blur-sm transition-all duration-300 ${
+          scrolled
+            ? 'bg-white/95 border-gray-200 shadow-md shadow-emerald-600/5'
+            : 'bg-white/90 border-gray-100'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto flex justify-between items-center px-4 sm:px-6 lg:px-8 h-[72px]">
+          <Link to="/" className="flex items-center group" aria-label="Retour à l'accueil">
+            <span className="text-xl sm:text-2xl font-bold tracking-tighter text-dark">EL RHATTAS<span className="text-secondary">.</span></span>
           </Link>
 
-          <div className="hidden md:flex space-x-8 items-center">
+          <div className="hidden lg:flex items-center gap-1">
             {isHomePage ? (
               navLinks.map((link) => (
                 <button
                   key={link.name}
                   onClick={() => scrollToSection(link.id)}
-                  className={`nav-link font-medium transition-colors ${
-                    activeSection === link.id ? 'nav-link-active text-secondary' : 'text-gray-600 hover:text-secondary'
+                  className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ${
+                    activeSection === link.id
+                      ? 'bg-secondary text-white shadow-md shadow-secondary/30'
+                      : 'text-gray-700 hover:text-secondary hover:bg-secondary/10'
                   }`}
                 >
                   {link.name}
                 </button>
               ))
             ) : (
-              <Link to="/" className="nav-link text-gray-600 hover:text-secondary font-medium transition-colors">
+              <Link to="/" className="px-4 py-2 rounded-full text-gray-700 hover:text-secondary hover:bg-secondary/10 font-medium transition-all">
                 Retour à l'accueil
               </Link>
             )}
-            <a href="mailto:anasselrhattas7@gmail.com" className="px-5 py-2.5 rounded-full bg-secondary text-white font-semibold hover:bg-emerald-600 shadow-lg shadow-secondary/30 transition transform hover:-translate-y-0.5">
+            <a
+              href="mailto:anasselrhattas7@gmail.com"
+              className="ml-2 px-5 py-2.5 rounded-full bg-dark text-white font-semibold hover:bg-secondary shadow-lg transition-all transform hover:-translate-y-0.5"
+            >
               Contactez-moi
             </a>
           </div>
 
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
-              className="text-gray-600 hover:text-secondary transition p-2"
+              className="text-gray-700 hover:text-secondary transition p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+              {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Menu mobile animé */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur shadow-xl border-t border-gray-100 overflow-hidden"
-          >
-            <div className="py-4 px-4 flex flex-col space-y-1">
-              {isHomePage ? (
-                navLinks.map((link) => (
-                  <button
-                    key={link.name}
-                    onClick={() => scrollToSection(link.id)}
-                    className={`text-left font-medium text-lg px-4 py-2.5 rounded-lg transition-colors ${
-                      activeSection === link.id ? 'text-secondary bg-secondary/10' : 'text-gray-600 hover:text-secondary hover:bg-gray-50'
-                    }`}
-                  >
-                    {link.name}
-                  </button>
-                ))
-              ) : (
-                <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-gray-600 hover:text-secondary font-medium text-lg px-4 py-2.5 rounded-lg hover:bg-gray-50">
-                  Retour à l'accueil
-                </Link>
-              )}
-              <a href="mailto:anasselrhattas7@gmail.com" className="mt-2 text-center px-5 py-3 rounded-full bg-secondary text-white font-semibold shadow-lg shadow-secondary/30">
-                Contactez-moi
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+        {/* Menu mobile animé, dans la même pilule de verre */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.25 }}
+              className="lg:hidden overflow-hidden"
+            >
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-4 pt-1 flex flex-col space-y-1">
+                {isHomePage ? (
+                  navLinks.map((link) => (
+                    <button
+                      key={link.name}
+                      onClick={() => scrollToSection(link.id)}
+                      className={`text-left font-medium text-lg px-4 py-2.5 rounded-2xl transition-colors ${
+                        activeSection === link.id ? 'text-white bg-secondary' : 'text-gray-700 hover:text-secondary hover:bg-secondary/10'
+                      }`}
+                    >
+                      {link.name}
+                    </button>
+                  ))
+                ) : (
+                  <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-secondary font-medium text-lg px-4 py-2.5 rounded-2xl hover:bg-secondary/10">
+                    Retour à l'accueil
+                  </Link>
+                )}
+                <a href="mailto:anasselrhattas7@gmail.com" className="mt-2 text-center px-5 py-3 rounded-full bg-dark text-white font-semibold shadow-lg">
+                  Contactez-moi
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+    </header>
   );
 };
 
