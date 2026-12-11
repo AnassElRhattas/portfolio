@@ -14,14 +14,22 @@ const Hero = () => {
   return (
     <section id="hero" className="relative bg-white text-dark pt-[72px]">
       <div className="relative lg:h-[calc(100vh-72px)] lg:min-h-[580px] overflow-hidden flex flex-col">
-      {/* Image plein écran, entière */}
+      {/* Image plein écran, entière — paysage sur desktop, verticale sur petit écran */}
       <motion.img
         src="/assets/hero-light.jpg"
         alt="Anass El Rhattas, développeur Full Stack — Portfolio"
         initial={{ opacity: 0, scale: 1.04 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, ease: 'easeOut' }}
-        className="w-full h-auto lg:absolute lg:inset-0 lg:h-full object-cover object-center select-none"
+        className="hidden lg:block w-full lg:absolute lg:inset-0 lg:h-full object-cover object-center select-none"
+      />
+      <motion.img
+        src="/assets/hero-mobile.jpg"
+        alt="Anass El Rhattas, développeur Full Stack — Portfolio"
+        initial={{ opacity: 0, scale: 1.04 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1, ease: 'easeOut' }}
+        className="lg:hidden w-full h-auto select-none"
       />
 
       <div className="hidden lg:block flex-1"></div>
