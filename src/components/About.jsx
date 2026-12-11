@@ -14,7 +14,7 @@ const About = () => {
         {/* En-tête éditorial */}
         <motion.div {...fadeUp} className="border-t-2 border-dark pt-4 flex items-baseline justify-between font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gray-500">
           <span>01 — À propos</span>
-          <span className="hidden sm:inline">Agadir, Maroc</span>
+          <span className="hidden sm:inline">El Jadida, Maroc</span>
           <span>Édition 2026</span>
         </motion.div>
 

@@ -104,7 +104,7 @@ const Navbar = () => {
               )
             )}
             <a
-              href="mailto:anasselrhattas7@gmail.com"
+              href="mailto:anasselrhattas6@gmail.com"
               className="ml-2 px-5 py-2.5 rounded-full bg-dark text-white font-semibold hover:bg-secondary shadow-lg transition-all transform hover:-translate-y-0.5"
             >
               Contactez-moi
@@ -160,7 +160,7 @@ const Navbar = () => {
                     )
                   )
                 )}
-                <a href="mailto:anasselrhattas7@gmail.com" className="mt-2 text-center px-5 py-3 rounded-full bg-dark text-white font-semibold shadow-lg">
+                <a href="mailto:anasselrhattas6@gmail.com" className="mt-2 text-center px-5 py-3 rounded-full bg-dark text-white font-semibold shadow-lg">
                   Contactez-moi
                 </a>
               </div>

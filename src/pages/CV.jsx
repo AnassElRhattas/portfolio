@@ -95,8 +95,8 @@ const CV = () => {
 
           <p className="mt-10 text-center font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gray-500">
             Stage PFE dès janvier 2027 —{' '}
-            <a href="mailto:anasselrhattas7@gmail.com" className="text-dark underline decoration-secondary decoration-2 underline-offset-8 hover:text-secondary transition-colors normal-case tracking-normal text-sm font-bold">
-              anasselrhattas7@gmail.com
+            <a href="mailto:anasselrhattas6@gmail.com" className="text-dark underline decoration-secondary decoration-2 underline-offset-8 hover:text-secondary transition-colors normal-case tracking-normal text-sm font-bold">
+              anasselrhattas6@gmail.com
             </a>
           </p>
         </div>

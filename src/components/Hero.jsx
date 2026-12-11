@@ -81,7 +81,7 @@ const Hero = () => {
               <a href="https://www.linkedin.com/in/anass-el-rhattas-419696307/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-11 h-11 rounded-full bg-white/90 shadow flex items-center justify-center text-gray-700 hover:bg-[#0077b5] hover:text-white hover:-translate-y-1 transition-all">
                 <i className="fab fa-linkedin text-xl" />
               </a>
-              <a href="mailto:anasselrhattas7@gmail.com" aria-label="E-mail" className="w-11 h-11 rounded-full bg-white/90 shadow flex items-center justify-center text-gray-700 hover:bg-secondary hover:text-white hover:-translate-y-1 transition-all">
+              <a href="mailto:anasselrhattas6@gmail.com" aria-label="E-mail" className="w-11 h-11 rounded-full bg-white/90 shadow flex items-center justify-center text-gray-700 hover:bg-secondary hover:text-white hover:-translate-y-1 transition-all">
                 <Mail className="w-5 h-5" />
               </a>
               <button

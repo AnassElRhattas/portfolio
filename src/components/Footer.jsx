@@ -10,7 +10,7 @@ const Footer = () => {
         {/* Colophon, comme la dernière page d'un livre */}
         <div className="border-t border-white/20 pt-4 flex items-baseline justify-between font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gray-500">
           <span>Colophon</span>
-          <span className="hidden sm:inline">Agadir — Casablanca — France</span>
+          <span className="hidden sm:inline">El Jadida — Casablanca — France</span>
           <span>{year}</span>
         </div>
 
@@ -21,10 +21,10 @@ const Footer = () => {
               À la recherche d'un stage PFE dès janvier 2027.
             </p>
             <a
-              href="mailto:anasselrhattas7@gmail.com"
+              href="mailto:anasselrhattas6@gmail.com"
               className="mt-6 inline-block font-mono text-sm tracking-wide text-white underline decoration-secondary decoration-2 underline-offset-8 hover:text-secondary transition-colors"
             >
-              anasselrhattas7@gmail.com
+              anasselrhattas6@gmail.com
             </a>
           </div>
 
@@ -75,7 +75,7 @@ const Footer = () => {
 
         <div className="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] tracking-[0.15em] uppercase text-gray-500">
           <p>© {year} Anass El Rhattas — Tous droits réservés</p>
-          <p>Conçu et développé à Agadir · React & Tailwind</p>
+          <p>Conçu et développé à El Jadida · React & Tailwind</p>
         </div>
       </div>
     </footer>

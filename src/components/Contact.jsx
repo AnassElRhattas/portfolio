@@ -11,7 +11,7 @@ const fadeUp = {
 
 const rows = [
   { label: 'Disponibilité', value: 'Stage PFE dès janvier 2027 — 4 à 6 mois', dot: true },
-  { label: 'Localisation', value: 'Agadir, Maroc — mobilité Casablanca et France' },
+  { label: 'Localisation', value: 'El Jadida, Maroc — mobilité Casablanca et France' },
   { label: 'Réponse', value: 'Sous 24 heures, en général bien avant' },
 ];
 
@@ -38,11 +38,11 @@ const Contact = () => {
         {/* L'e-mail en très grand, comme une signature */}
         <motion.a
           {...fadeUp}
-          href="mailto:anasselrhattas7@gmail.com?subject=Stage%20PFE%20—%20Anass%20El%20Rhattas"
+          href="mailto:anasselrhattas6@gmail.com?subject=Stage%20PFE%20—%20Anass%20El%20Rhattas"
           className="group mt-12 inline-flex items-baseline gap-3 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight break-all"
         >
           <span className="underline decoration-secondary decoration-[3px] underline-offset-[10px] group-hover:text-secondary transition-colors">
-            anasselrhattas7@gmail.com
+            anasselrhattas6@gmail.com
           </span>
           <ArrowUpRight className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 text-secondary group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
         </motion.a>

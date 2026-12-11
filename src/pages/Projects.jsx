@@ -191,8 +191,8 @@ const Projects = () => {
 
           <div className="mt-20 border-t-2 border-dark pt-8 flex flex-col sm:flex-row items-baseline justify-between gap-4">
             <p className="font-serif italic text-2xl text-gray-700">Un projet en tête ? Parlons-en.</p>
-            <a href="mailto:anasselrhattas7@gmail.com" className="font-mono text-sm tracking-wide underline decoration-secondary decoration-2 underline-offset-8 hover:text-secondary transition-colors">
-              anasselrhattas7@gmail.com
+            <a href="mailto:anasselrhattas6@gmail.com" className="font-mono text-sm tracking-wide underline decoration-secondary decoration-2 underline-offset-8 hover:text-secondary transition-colors">
+              anasselrhattas6@gmail.com
             </a>
           </div>
         </div>
