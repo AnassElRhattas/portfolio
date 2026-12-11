@@ -3,6 +3,7 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import Home from './pages/Home';
 import ProjectDetail from './pages/ProjectDetail';
 import CV from './pages/CV';
+import Projects from './pages/Projects';
 import BackToTop from './components/BackToTop';
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
 
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/projets" element={<Projects />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/cv" element={<CV />} />
           <Route path="*" element={<Navigate to="/" replace />} />

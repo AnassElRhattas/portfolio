@@ -4,26 +4,22 @@ import { ArrowRight, Search, PenTool, Code2, CloudUpload } from 'lucide-react';
 const services = [
   {
     title: 'Développement Sur Mesure',
-    description: 'Des applications web et mobiles pensées pour vos utilisateurs, rapides et agréables à utiliser au quotidien.',
-    skills: ['Applications Web & Mobiles', 'Interfaces intuitives (UI/UX)', 'Performance & Rapidité', 'APIs REST sécurisées'],
+    description: 'Applications web et mobiles rapides, pensées pour vos utilisateurs.',
     techs: ['React', 'Next.js', 'Angular', 'Tailwind CSS'],
   },
   {
     title: 'Solutions E-commerce',
-    description: 'Des boutiques en ligne qui vendent : catalogue, panier, commandes et suivi, sans friction pour le client.',
-    skills: ['Boutiques en ligne optimisées', 'Commandes via WhatsApp', 'Tableaux de bord (POS)', 'Paiement & suivi de commande'],
+    description: 'Boutiques en ligne complètes : catalogue, panier, commandes, suivi.',
     techs: ['Laravel', 'React', 'TypeScript', 'Firebase'],
   },
   {
     title: 'Outils de Gestion (SaaS)',
-    description: 'Digitalisez vos processus internes : stocks, membres, facturation et rapports, dans un seul outil fiable.',
-    skills: ['Systèmes ERP (ex : AgriZeri)', 'Plateformes RH & membres', 'Factures & PDF automatiques', 'Rapports & statistiques'],
+    description: 'Stocks, membres, facturation, rapports : vos processus dans un seul outil.',
     techs: ['Laravel', 'Spring Boot', 'MySQL', 'PostgreSQL'],
   },
   {
     title: 'Innovation & Conseil',
-    description: 'IA, cloud et déploiement continu : je vous accompagne de l\'idée jusqu\'à la mise en production.',
-    skills: ['Intégration d\'IA (matching, génération)', 'Architecture Cloud (Azure, Firebase)', 'CI/CD & déploiement automatisé', 'Accompagnement de A à Z'],
+    description: 'IA, cloud et déploiement continu, de l\'idée à la production.',
     techs: ['Python', 'FastAPI', 'Docker', 'GitHub Actions'],
   },
 ];
@@ -102,7 +98,7 @@ const Skills = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.55, delay: index * 0.06, ease: 'easeOut' }}
-              className="group grid lg:grid-cols-12 gap-4 lg:gap-8 border-b border-gray-300 py-9 lg:py-12 px-2 -mx-2 hover:bg-emerald-50/60 transition-colors"
+              className="group grid lg:grid-cols-12 gap-4 lg:gap-8 border-b border-gray-300 py-7 lg:py-9 px-2 -mx-2 hover:bg-emerald-50/60 transition-colors"
             >
               <div className="lg:col-span-1 font-mono text-sm tracking-[0.2em] text-gray-400 group-hover:text-secondary transition-colors pt-2">
                 /{String(index + 1).padStart(2, '0')}
@@ -119,14 +115,6 @@ const Skills = () => {
 
               <div className="lg:col-span-5">
                 <p className="text-lg leading-relaxed text-gray-700">{service.description}</p>
-                <ul className="mt-4 space-y-1.5">
-                  {service.skills.map((skill) => (
-                    <li key={skill} className="text-base text-gray-600">
-                      <span className="text-secondary font-bold mr-2">—</span>
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
               </div>
 
               <div className="lg:col-span-2 lg:text-right">

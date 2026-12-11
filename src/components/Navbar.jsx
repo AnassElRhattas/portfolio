@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
@@ -7,7 +7,7 @@ const navLinks = [
   { name: 'Accueil', id: 'hero' },
   { name: 'À Propos', id: 'about' },
   { name: 'Compétences', id: 'skills' },
-  { name: 'Projets', id: 'projects' },
+  { name: 'Projets', id: 'projects', route: '/projets' },
   { name: 'Partenaires', id: 'clients' },
   { name: 'Contact', id: 'contact' },
 ];
@@ -17,6 +17,7 @@ const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const location = useLocation();
+  const navigate = useNavigate();
   const isHomePage = location.pathname === '/';
 
   useEffect(() => {
@@ -46,10 +47,16 @@ const Navbar = () => {
 
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
-    if (!isHomePage) return;
+    if (!isHomePage) {
+      navigate(`/#${id}`);
+      return;
+    }
     const element = document.getElementById(id);
     if (element) element.scrollIntoView({ behavior: 'smooth' });
   };
+
+  const isLinkActive = (link) =>
+    link.route ? location.pathname === link.route : isHomePage && activeSection === link.id;
 
   return (
     <header className="fixed top-0 inset-x-0 z-50">
@@ -67,24 +74,34 @@ const Navbar = () => {
           </Link>
 
           <div className="hidden lg:flex items-center gap-1">
-            {isHomePage ? (
-              navLinks.map((link) => (
-                <button
-                  key={link.name}
-                  onClick={() => scrollToSection(link.id)}
-                  className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ${
-                    activeSection === link.id
-                      ? 'bg-secondary text-white shadow-md shadow-secondary/30'
-                      : 'text-gray-700 hover:text-secondary hover:bg-secondary/10'
-                  }`}
-                >
-                  {link.name}
-                </button>
-              ))
-            ) : (
-              <Link to="/" className="px-4 py-2 rounded-full text-gray-700 hover:text-secondary hover:bg-secondary/10 font-medium transition-all">
-                Retour à l'accueil
-              </Link>
+            {(
+              navLinks.map((link) =>
+                link.route ? (
+                  <Link
+                    key={link.name}
+                    to={link.route}
+                    className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ${
+                      isLinkActive(link)
+                        ? 'bg-secondary text-white shadow-md shadow-secondary/30'
+                        : 'text-gray-700 hover:text-secondary hover:bg-secondary/10'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                ) : (
+                  <button
+                    key={link.name}
+                    onClick={() => scrollToSection(link.id)}
+                    className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ${
+                      isLinkActive(link)
+                        ? 'bg-secondary text-white shadow-md shadow-secondary/30'
+                        : 'text-gray-700 hover:text-secondary hover:bg-secondary/10'
+                    }`}
+                  >
+                    {link.name}
+                  </button>
+                )
+              )
             )}
             <a
               href="mailto:anasselrhattas7@gmail.com"
@@ -117,22 +134,31 @@ const Navbar = () => {
               className="lg:hidden overflow-hidden"
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-4 pt-1 flex flex-col space-y-1">
-                {isHomePage ? (
-                  navLinks.map((link) => (
-                    <button
-                      key={link.name}
-                      onClick={() => scrollToSection(link.id)}
-                      className={`text-left font-medium text-lg px-4 py-2.5 rounded-2xl transition-colors ${
-                        activeSection === link.id ? 'text-white bg-secondary' : 'text-gray-700 hover:text-secondary hover:bg-secondary/10'
-                      }`}
-                    >
-                      {link.name}
-                    </button>
-                  ))
-                ) : (
-                  <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-secondary font-medium text-lg px-4 py-2.5 rounded-2xl hover:bg-secondary/10">
-                    Retour à l'accueil
-                  </Link>
+                {(
+                  navLinks.map((link) =>
+                    link.route ? (
+                      <Link
+                        key={link.name}
+                        to={link.route}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`text-left font-medium text-lg px-4 py-2.5 rounded-2xl transition-colors ${
+                          isLinkActive(link) ? 'text-white bg-secondary' : 'text-gray-700 hover:text-secondary hover:bg-secondary/10'
+                        }`}
+                      >
+                        {link.name}
+                      </Link>
+                    ) : (
+                      <button
+                        key={link.name}
+                        onClick={() => scrollToSection(link.id)}
+                        className={`text-left font-medium text-lg px-4 py-2.5 rounded-2xl transition-colors ${
+                          isLinkActive(link) ? 'text-white bg-secondary' : 'text-gray-700 hover:text-secondary hover:bg-secondary/10'
+                        }`}
+                      >
+                        {link.name}
+                      </button>
+                    )
+                  )
                 )}
                 <a href="mailto:anasselrhattas7@gmail.com" className="mt-2 text-center px-5 py-3 rounded-full bg-dark text-white font-semibold shadow-lg">
                   Contactez-moi

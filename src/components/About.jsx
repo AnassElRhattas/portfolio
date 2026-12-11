@@ -1,31 +1,5 @@
 import { motion } from 'framer-motion';
 
-const facts = [
-  { label: 'Formation', value: 'Master 2 — Ingénierie Logicielle, Faculté des Sciences, Agadir' },
-  { label: 'Profil', value: 'Développeur Web Full Stack' },
-  { label: 'Stack principal', value: 'Laravel · React · Next.js · Angular · Spring Boot' },
-  { label: 'Localisation', value: 'Agadir, Maroc — mobilité Casablanca, France' },
-  { label: 'Disponibilité', value: 'Stage PFE dès janvier 2027, 4 à 6 mois' },
-];
-
-const principles = [
-  {
-    n: 'I',
-    title: 'Partir du besoin, pas de la technologie',
-    text: "Avant d'écrire une ligne de code, je veux comprendre à quoi le produit doit servir et pour qui. La stack vient après, jamais avant.",
-  },
-  {
-    n: 'II',
-    title: 'Livrer quelque chose qui tourne',
-    text: "Un projet n'est terminé que lorsqu'il est déployé, testé et utilisable par de vraies personnes — pas quand il compile sur ma machine.",
-  },
-  {
-    n: 'III',
-    title: 'Écrire du code que les autres peuvent reprendre',
-    text: 'Structure claire, noms explicites, documentation courte mais réelle. Le code se lit plus souvent qu’il ne s’écrit.',
-  },
-];
-
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
@@ -117,64 +91,9 @@ const About = () => {
               ))}
             </motion.div>
 
-            {/* Fiche technique */}
-            <motion.dl {...fadeUp} className="mt-12">
-              {facts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="group grid sm:grid-cols-12 gap-1 sm:gap-6 border-b border-gray-200 py-4 px-2 -mx-2 first:border-t hover:bg-emerald-50/60 transition-colors"
-                >
-                  <dt className="sm:col-span-3 font-mono text-[11px] tracking-[0.25em] uppercase text-gray-500 group-hover:text-secondary transition-colors pt-1">
-                    {fact.label}
-                  </dt>
-                  <dd className="sm:col-span-9 text-base sm:text-lg font-medium text-gray-800 flex items-center gap-2.5">
-                    {fact.label === 'Disponibilité' && (
-                      <span className="relative flex h-2.5 w-2.5 shrink-0">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
-                      </span>
-                    )}
-                    {fact.value}
-                  </dd>
-                </div>
-              ))}
-            </motion.dl>
           </div>
         </div>
 
-        {/* Principes, liste numérotée sans cartes */}
-        <motion.div {...fadeUp} className="mt-20 lg:mt-28 border-t-2 border-dark pt-4 flex items-baseline justify-between font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gray-500">
-          <span>Principes de travail</span>
-          <span className="hidden sm:inline">Trois règles, pas plus</span>
-        </motion.div>
-
-        <div>
-          {principles.map((p, i) => (
-            <motion.article
-              key={p.n}
-              {...fadeUp}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: 'easeOut' }}
-              className="group grid md:grid-cols-12 gap-3 md:gap-8 border-b border-gray-200 py-8 lg:py-10 px-2 -mx-2 hover:bg-emerald-50/60 transition-colors"
-            >
-              <div className="md:col-span-2 font-serif italic text-3xl text-gray-300 group-hover:text-secondary transition-colors">
-                {p.n}.
-              </div>
-              <h3 className="md:col-span-4 text-2xl font-bold leading-snug tracking-tight">{p.title}</h3>
-              <p className="md:col-span-6 text-base sm:text-lg leading-relaxed text-gray-600">{p.text}</p>
-            </motion.article>
-          ))}
-        </div>
-
-        {/* Signature */}
-        <motion.div {...fadeUp} className="mt-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <p className="font-serif italic text-2xl text-gray-700">— Anass El Rhattas</p>
-          <a
-            href="mailto:anasselrhattas7@gmail.com"
-            className="font-mono text-sm tracking-wide text-dark underline decoration-secondary decoration-2 underline-offset-8 hover:text-secondary transition-colors"
-          >
-            anasselrhattas7@gmail.com
-          </a>
-        </motion.div>
       </div>
     </section>
   );
