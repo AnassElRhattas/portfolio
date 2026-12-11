@@ -1,64 +1,70 @@
-import Section from './Section';
+import { motion } from 'framer-motion';
+
+const logos = [
+  { src: '/assets/clients/client1.png', name: 'AASTKD' },
+  { src: '/assets/clients/client2.png', name: 'Agri Zeri' },
+  { src: '/assets/clients/client3.png', name: 'Yadag' },
+  { src: '/assets/clients/client4.png', name: 'R' },
+];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-80px' },
+  transition: { duration: 0.6, ease: 'easeOut' },
+};
 
 const Clients = () => {
-  const logos = [
-    { src: '/assets/clients/client1.png', alt: 'Client AASTKD' },
-    { src: '/assets/clients/client2.png', alt: 'Client Agri Zeri' },
-    { src: '/assets/clients/client3.png', alt: 'Client Yadag' },
-    { src: '/assets/clients/client4.png', alt: 'Client R' },
-  ];
-
   return (
-    <Section id="clients" className="bg-white overflow-hidden" title="Ils m'ont fait confiance" subtitle="Partenaires">
-      
-      {/* Marquee Wrapper */}
-      <div className="relative w-full overflow-hidden py-4">
-        {/* Gradients pour cacher les bords (optionnel, donne un effet pro) */}
-        <div className="absolute top-0 left-0 w-24 h-full bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+    <section id="clients" className="bg-white text-dark scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+        <motion.div {...fadeUp} className="border-t-2 border-dark pt-4 flex items-baseline justify-between font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gray-500">
+          <span>Interlude — Partenaires</span>
+          <span className="hidden sm:inline">Ils m’ont fait confiance</span>
+          <span>Édition 2026</span>
+        </motion.div>
 
-        {/* Inner track that animates */}
-        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
-          
-          {/* Première série de logos */}
-          <div className="flex gap-6 md:gap-10 px-3 md:px-5">
-            {logos.map((logo, idx) => (
-              <div key={`logo-1-${idx}`} className="w-36 md:w-48 h-32 flex items-center justify-center p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-secondary hover:shadow-md transition-all grayscale opacity-70 hover:opacity-100 hover:grayscale-0 cursor-pointer group flex-shrink-0">
-                <img src={logo.src} alt={logo.alt} className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-110" />
-              </div>
-            ))}
-          </div>
+        <motion.h2 {...fadeUp} className="mt-10 text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.02] tracking-tight max-w-4xl">
+          Ils m’ont fait{' '}
+          <span className="font-serif italic font-medium text-secondary">confiance.</span>
+        </motion.h2>
 
-          {/* Deuxième série de logos (pour l'effet de boucle infinie) */}
-          <div className="flex gap-6 md:gap-10 px-3 md:px-5">
-            {logos.map((logo, idx) => (
-              <div key={`logo-2-${idx}`} className="w-36 md:w-48 h-32 flex items-center justify-center p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-secondary hover:shadow-md transition-all grayscale opacity-70 hover:opacity-100 hover:grayscale-0 cursor-pointer group flex-shrink-0">
-                <img src={logo.src} alt={logo.alt} className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-110" />
-              </div>
-            ))}
-          </div>
+        <motion.p {...fadeUp} className="mt-6 text-lg sm:text-xl leading-relaxed text-gray-600 max-w-2xl">
+          Clubs, entreprises et projets clients qui m’ont confié leur présence
+          en ligne — et qui l’utilisent encore.
+        </motion.p>
 
-          {/* Troisième série pour garantir qu'il n'y a pas de blanc sur grand écran */}
-          <div className="flex gap-6 md:gap-10 px-3 md:px-5">
-            {logos.map((logo, idx) => (
-              <div key={`logo-3-${idx}`} className="w-36 md:w-48 h-32 flex items-center justify-center p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-secondary hover:shadow-md transition-all grayscale opacity-70 hover:opacity-100 hover:grayscale-0 cursor-pointer group flex-shrink-0">
-                <img src={logo.src} alt={logo.alt} className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-110" />
+        {/* Grille réglée comme un journal : filets, pas de cartes */}
+        <motion.div
+          {...fadeUp}
+          className="mt-14 grid grid-cols-2 lg:grid-cols-4 border-t border-l border-gray-300"
+        >
+          {logos.map((logo, i) => (
+            <figure
+              key={logo.src}
+              className="group border-b border-r border-gray-300 px-6 py-10 flex flex-col items-center justify-between gap-8 hover:bg-emerald-50/60 transition-colors"
+            >
+              <div className="h-24 flex items-center justify-center">
+                <img
+                  src={logo.src}
+                  alt={`Logo ${logo.name}`}
+                  loading="lazy"
+                  className="max-h-full max-w-[150px] object-contain grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition duration-500"
+                />
               </div>
-            ))}
-          </div>
-          
-          {/* Quatrième série */}
-          <div className="flex gap-6 md:gap-10 px-3 md:px-5">
-            {logos.map((logo, idx) => (
-              <div key={`logo-4-${idx}`} className="w-36 md:w-48 h-32 flex items-center justify-center p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-secondary hover:shadow-md transition-all grayscale opacity-70 hover:opacity-100 hover:grayscale-0 cursor-pointer group flex-shrink-0">
-                <img src={logo.src} alt={logo.alt} className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-110" />
-              </div>
-            ))}
-          </div>
-
-        </div>
+              <figcaption className="w-full flex items-baseline justify-between border-t border-gray-200 pt-3">
+                <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-gray-500 group-hover:text-secondary transition-colors">
+                  {logo.name}
+                </span>
+                <span className="font-mono text-[11px] text-gray-400">
+                  /{String(i + 1).padStart(2, '0')}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </motion.div>
       </div>
-    </Section>
+    </section>
   );
 };
 
