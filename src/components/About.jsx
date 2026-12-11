@@ -22,7 +22,7 @@ const principles = [
   {
     n: 'III',
     title: 'Écrire du code que les autres peuvent reprendre',
-    text: 'Structure claire, noms explicites, documentation courte mais réelle. Le code se lit plus souvent qu\u2019il ne s\u2019écrit.',
+    text: 'Structure claire, noms explicites, documentation courte mais réelle. Le code se lit plus souvent qu’il ne s’écrit.',
   },
 ];
 
@@ -49,8 +49,8 @@ const About = () => {
           className="mt-10 text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.02] tracking-tight max-w-4xl"
         >
           Je construis des produits web,{' '}
-          <span className="font-serif italic font-medium text-secondary">de l\u2019idée</span>{' '}
-          jusqu\u2019à la mise en ligne.
+          <span className="font-serif italic font-medium text-secondary">de l’idée</span>{' '}
+          jusqu’à la mise en ligne.
         </motion.h2>
 
         <div className="mt-14 lg:mt-20 grid lg:grid-cols-12 gap-12 lg:gap-16">
@@ -68,14 +68,14 @@ const About = () => {
                 </div>
               </div>
               <figcaption className="mt-3 flex items-baseline justify-between border-b border-gray-300 pb-3">
-                <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-gray-500">Fig. 01 — L\u2019auteur</span>
+                <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-gray-500">Fig. 01 — L’auteur</span>
                 <span className="text-sm font-bold tracking-wide">EL RHATTAS<span className="text-secondary">.</span></span>
               </figcaption>
               <p className="mt-4 text-sm leading-relaxed text-gray-500">
-                Étudiant en Master 2 d\u2019ingénierie logicielle le jour, développeur
+                Étudiant en Master 2 d’ingénierie logicielle le jour, développeur
                 full stack le reste du temps. Dix projets construits, un déployé en
                 production sur Azure, et une conviction : un bon produit se juge à
-                l\u2019usage, pas à la démo.
+                l’usage, pas à la démo.
               </p>
             </div>
           </motion.figure>
@@ -84,22 +84,22 @@ const About = () => {
           <div className="lg:col-span-8">
             <motion.p {...fadeUp} className="text-xl sm:text-2xl leading-relaxed text-gray-800">
               <span className="float-left mr-3 mt-2 font-serif italic text-6xl sm:text-7xl font-medium leading-[0.75] text-secondary">D</span>
-              éveloppeur web full stack, je travaille aussi bien sur l\u2019interface
+              éveloppeur web full stack, je travaille aussi bien sur l’interface
               que sur le serveur : <strong className="font-bold text-dark">Laravel</strong> et{' '}
               <strong className="font-bold text-dark">Spring Boot</strong> côté back-end,{' '}
               <strong className="font-bold text-dark">React</strong>,{' '}
               <strong className="font-bold text-dark">Next.js</strong> et{' '}
               <strong className="font-bold text-dark">Angular</strong> côté front-end.
-              Ce qui m\u2019intéresse n\u2019est pas d\u2019empiler les technologies, mais de
-              choisir celle qui sert le produit — puis de le mener jusqu\u2019au bout :
+              Ce qui m’intéresse n’est pas d’empiler les technologies, mais de
+              choisir celle qui sert le produit — puis de le mener jusqu’au bout :
               conception, développement, tests, déploiement.
             </motion.p>
 
             <motion.p {...fadeUp} className="mt-6 text-lg leading-relaxed text-gray-600">
               En janvier 2027, je rejoins une entreprise pour mon stage de fin
-              d\u2019études. J\u2019y apporte une pratique déjà réelle du développement —
-              projets clients, applications complètes, CI/CD — et l\u2019envie de
-              travailler au sein d\u2019une équipe qui livre.
+              d’études. J’y apporte une pratique déjà réelle du développement —
+              projets clients, applications complètes, CI/CD — et l’envie de
+              travailler au sein d’une équipe qui livre.
             </motion.p>
 
             {/* Chiffres en ligne, séparés par des filets */}
