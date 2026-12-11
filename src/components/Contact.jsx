@@ -1,44 +1,104 @@
-import { Mail, Send, MapPin, CalendarCheck } from 'lucide-react';
-import Section from './Section';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-80px' },
+  transition: { duration: 0.6, ease: 'easeOut' },
+};
+
+const rows = [
+  { label: 'Disponibilité', value: 'Stage PFE dès janvier 2027 — 4 à 6 mois', dot: true },
+  { label: 'Localisation', value: 'Agadir, Maroc — mobilité Casablanca et France' },
+  { label: 'Réponse', value: 'Sous 24 heures, en général bien avant' },
+];
 
 const Contact = () => {
   return (
-    <Section id="contact" className="bg-light relative overflow-hidden pb-12">
-      {/* Footer Blob */}
-      <div className="absolute w-[600px] h-[600px] bottom-[-20%] right-[-10%] opacity-10 bg-secondary rounded-full mix-blend-multiply filter blur-3xl pointer-events-none"></div>
+    <section id="contact" className="bg-white text-dark scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+        <motion.div {...fadeUp} className="border-t-2 border-dark pt-4 flex items-baseline justify-between font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gray-500">
+          <span>04 — Contact</span>
+          <span className="hidden sm:inline">Dernière page</span>
+          <span>Édition 2026</span>
+        </motion.div>
 
-      <div className="bg-white p-10 md:p-14 rounded-3xl shadow-xl border border-gray-100 text-center relative z-10">
-        <div className="w-20 h-20 bg-gradient-to-br from-secondary to-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6 text-white shadow-lg shadow-secondary/30">
-          <Send className="w-8 h-8" />
-        </div>
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">Travaillons ensemble</h2>
-        <p className="text-lg text-gray-600 mb-6 max-w-2xl mx-auto">
-          Un stage PFE à me proposer, un projet à construire ou une question sur mes réalisations ? Écrivez-moi, je réponds rapidement.
-        </p>
+        <motion.h2 {...fadeUp} className="mt-10 text-5xl sm:text-7xl lg:text-8xl font-extrabold leading-[1.0] tracking-tight">
+          Travaillons{' '}
+          <span className="font-serif italic font-medium text-secondary">ensemble.</span>
+        </motion.h2>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10 text-sm font-medium text-gray-600">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 text-secondary">
-            <CalendarCheck className="w-4 h-4" /> Disponible dès janvier 2027 — stage PFE 4 à 6 mois
+        <motion.p {...fadeUp} className="mt-8 text-lg sm:text-xl leading-relaxed text-gray-600 max-w-2xl">
+          Vous cherchez un stagiaire PFE qui a déjà livré de vrais produits ?
+          Écrivez-moi — un e-mail suffit, je m'occupe du reste.
+        </motion.p>
+
+        {/* L'e-mail en très grand, comme une signature */}
+        <motion.a
+          {...fadeUp}
+          href="mailto:anasselrhattas7@gmail.com?subject=Stage%20PFE%20—%20Anass%20El%20Rhattas"
+          className="group mt-12 inline-flex items-baseline gap-3 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight break-all"
+        >
+          <span className="underline decoration-secondary decoration-[3px] underline-offset-[10px] group-hover:text-secondary transition-colors">
+            anasselrhattas7@gmail.com
           </span>
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100">
-            <MapPin className="w-4 h-4 text-secondary" /> Agadir — mobilité Casablanca
-          </span>
-        </div>
+          <ArrowUpRight className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 text-secondary group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+        </motion.a>
 
-        <a href="mailto:anasselrhattas7@gmail.com" className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold rounded-full bg-secondary text-white hover:bg-emerald-600 shadow-lg shadow-secondary/30 transition transform hover:-translate-y-1 mb-4">
-          <Mail className="w-5 h-5 mr-2" /> anasselrhattas7@gmail.com
-        </a>
+        <div className="mt-16 grid lg:grid-cols-12 gap-12">
+          {/* Fiche pratique */}
+          <motion.dl {...fadeUp} className="lg:col-span-7">
+            {rows.map((row) => (
+              <div key={row.label} className="group grid sm:grid-cols-12 gap-1 sm:gap-6 border-b border-gray-200 py-4 px-2 -mx-2 first:border-t hover:bg-emerald-50/60 transition-colors">
+                <dt className="sm:col-span-3 font-mono text-[11px] tracking-[0.25em] uppercase text-gray-500 group-hover:text-secondary transition-colors pt-1">
+                  {row.label}
+                </dt>
+                <dd className="sm:col-span-9 text-base sm:text-lg font-medium text-gray-800 flex items-center gap-2.5">
+                  {row.dot && (
+                    <span className="relative flex h-2.5 w-2.5 shrink-0">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+                    </span>
+                  )}
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </motion.dl>
 
-        <div className="pt-8 mt-4 border-t border-gray-100 flex flex-col md:flex-row items-center justify-center gap-6">
-          <a href="https://github.com/AnassElRhattas" target="_blank" rel="noreferrer" className="flex items-center text-gray-500 hover:text-dark font-medium transition">
-            <i className="fab fa-github w-5 h-5 mr-2 text-xl" /> GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/anass-el-rhattas-419696307/" target="_blank" rel="noreferrer" className="flex items-center text-gray-500 hover:text-[#0077b5] font-medium transition">
-            <i className="fab fa-linkedin w-5 h-5 mr-2 text-xl" /> LinkedIn
-          </a>
+          {/* Liens en index */}
+          <motion.nav {...fadeUp} aria-label="Autres moyens de contact" className="lg:col-span-5">
+            <ul className="border-t border-gray-200">
+              {[
+                { name: 'GitHub', detail: '17 dépôts publics', href: 'https://github.com/AnassElRhattas' },
+                { name: 'LinkedIn', detail: 'Parcours et recommandations', href: 'https://www.linkedin.com/in/anass-el-rhattas-419696307/' },
+              ].map((link) => (
+                <li key={link.name} className="border-b border-gray-200">
+                  <a href={link.href} target="_blank" rel="noreferrer" className="group flex items-baseline justify-between py-5 px-2 -mx-2 hover:bg-emerald-50/60 transition-colors">
+                    <span className="text-2xl font-extrabold tracking-tight group-hover:translate-x-2 transition-transform duration-300">{link.name}</span>
+                    <span className="flex items-center gap-3">
+                      <span className="hidden sm:inline font-mono text-[11px] tracking-[0.15em] uppercase text-gray-500">{link.detail}</span>
+                      <ArrowUpRight className="w-5 h-5 text-secondary" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li className="border-b border-gray-200">
+                <Link to="/cv" className="group flex items-baseline justify-between py-5 px-2 -mx-2 hover:bg-emerald-50/60 transition-colors">
+                  <span className="text-2xl font-extrabold tracking-tight group-hover:translate-x-2 transition-transform duration-300">Mon CV</span>
+                  <span className="flex items-center gap-3">
+                    <span className="hidden sm:inline font-mono text-[11px] tracking-[0.15em] uppercase text-gray-500">Version complète</span>
+                    <ArrowRight className="w-5 h-5 text-secondary" />
+                  </span>
+                </Link>
+              </li>
+            </ul>
+          </motion.nav>
         </div>
       </div>
-    </Section>
+    </section>
   );
 };
 
