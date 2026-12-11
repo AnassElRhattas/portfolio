@@ -1,32 +1,27 @@
 import { motion } from 'framer-motion';
-import Section from './Section';
-import { Monitor, ShoppingCart, Database, Rocket, Check, ArrowRight, Search, PenTool, Code2, CloudUpload } from 'lucide-react';
+import { ArrowRight, Search, PenTool, Code2, CloudUpload } from 'lucide-react';
 
 const services = [
   {
     title: 'Développement Sur Mesure',
-    icon: Monitor,
     description: 'Des applications web et mobiles pensées pour vos utilisateurs, rapides et agréables à utiliser au quotidien.',
     skills: ['Applications Web & Mobiles', 'Interfaces intuitives (UI/UX)', 'Performance & Rapidité', 'APIs REST sécurisées'],
     techs: ['React', 'Next.js', 'Angular', 'Tailwind CSS'],
   },
   {
     title: 'Solutions E-commerce',
-    icon: ShoppingCart,
     description: 'Des boutiques en ligne qui vendent : catalogue, panier, commandes et suivi, sans friction pour le client.',
     skills: ['Boutiques en ligne optimisées', 'Commandes via WhatsApp', 'Tableaux de bord (POS)', 'Paiement & suivi de commande'],
     techs: ['Laravel', 'React', 'TypeScript', 'Firebase'],
   },
   {
     title: 'Outils de Gestion (SaaS)',
-    icon: Database,
     description: 'Digitalisez vos processus internes : stocks, membres, facturation et rapports, dans un seul outil fiable.',
     skills: ['Systèmes ERP (ex : AgriZeri)', 'Plateformes RH & membres', 'Factures & PDF automatiques', 'Rapports & statistiques'],
     techs: ['Laravel', 'Spring Boot', 'MySQL', 'PostgreSQL'],
   },
   {
     title: 'Innovation & Conseil',
-    icon: Rocket,
     description: 'IA, cloud et déploiement continu : je vous accompagne de l\'idée jusqu\'à la mise en production.',
     skills: ['Intégration d\'IA (matching, génération)', 'Architecture Cloud (Azure, Firebase)', 'CI/CD & déploiement automatisé', 'Accompagnement de A à Z'],
     techs: ['Python', 'FastAPI', 'Docker', 'GitHub Actions'],
@@ -61,70 +56,91 @@ const Skills = () => {
   const scrollToProjects = () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <Section id="skills" className="bg-white relative overflow-hidden" title="Comment je peux vous aider" subtitle="Mes Services">
-      {/* Décorations d'arrière-plan */}
-      <div className="absolute top-[15%] left-[-5%] w-[320px] h-[320px] bg-secondary/5 rounded-full mix-blend-multiply filter blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-[10%] right-[-5%] w-[320px] h-[320px] bg-emerald-100/60 rounded-full mix-blend-multiply filter blur-3xl pointer-events-none"></div>
+    <section id="skills" className="bg-white text-dark scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+        {/* En-tête éditorial, même langue que la section À propos */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="border-t-2 border-dark pt-4 flex items-baseline justify-between font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gray-500"
+        >
+          <span>02 — Mes services</span>
+          <span className="hidden sm:inline">Quatre domaines</span>
+          <span>Édition 2026</span>
+        </motion.div>
 
-      <p className="text-center text-lg text-gray-600 max-w-2xl mx-auto -mt-8 mb-14 relative">
-        Quatre domaines d'intervention, un même objectif : des produits digitaux utiles, performants et maintenables.
-      </p>
+        <motion.h2
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="mt-10 text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.02] tracking-tight max-w-4xl"
+        >
+          Comment je peux{' '}
+          <span className="font-serif italic font-medium text-secondary">vous aider</span>
+        </motion.h2>
 
-      {/* Cartes de services */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-        {services.map((service, index) => {
-          const Icon = service.icon;
-          return (
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="mt-6 text-lg sm:text-xl leading-relaxed text-gray-600 max-w-2xl"
+        >
+          Quatre domaines d'intervention, un même objectif : des produits digitaux
+          utiles, performants et maintenables.
+        </motion.p>
+
+        {/* Index des services : lignes éditoriales, sans cartes */}
+        <div className="mt-14 lg:mt-20 border-t border-gray-300">
+          {services.map((service, index) => (
             <motion.article
               key={service.title}
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.5, delay: index * 0.12 }}
-              className="relative bg-white p-8 rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-secondary/15 hover:border-secondary/40 group"
+              transition={{ duration: 0.55, delay: index * 0.06, ease: 'easeOut' }}
+              className="group grid lg:grid-cols-12 gap-4 lg:gap-8 border-b border-gray-300 py-9 lg:py-12 px-2 -mx-2 hover:bg-emerald-50/60 transition-colors"
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-secondary to-emerald-300 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></div>
-              <span className="absolute -top-2 right-4 text-7xl font-extrabold text-gray-50 group-hover:text-secondary/10 transition-colors select-none" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-
-              <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary/15 to-emerald-100 flex items-center justify-center mb-5 transition-all duration-300 group-hover:from-secondary group-hover:to-emerald-400 group-hover:rotate-3 group-hover:shadow-lg group-hover:shadow-secondary/30">
-                <Icon className="w-7 h-7 text-secondary transition-colors duration-300 group-hover:text-white" />
+              <div className="lg:col-span-1 font-mono text-sm tracking-[0.2em] text-gray-400 group-hover:text-secondary transition-colors pt-2">
+                /{String(index + 1).padStart(2, '0')}
               </div>
 
-              <h4 className="relative text-xl font-bold mb-2 text-dark">{service.title}</h4>
-              <p className="relative text-sm text-gray-500 leading-relaxed mb-5">{service.description}</p>
+              <div className="lg:col-span-4">
+                <h3 className="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight group-hover:translate-x-2 transition-transform duration-300">
+                  {service.title}
+                </h3>
+                <p className="mt-3 font-mono text-[11px] tracking-[0.2em] uppercase text-gray-500">
+                  {service.techs.join(' · ')}
+                </p>
+              </div>
 
-              <ul className="relative space-y-2.5 mb-6">
-                {service.skills.map((skill) => (
-                  <li key={skill} className="flex items-start text-gray-600 text-[15px]">
-                    <span className="w-5 h-5 rounded-full bg-secondary/10 flex items-center justify-center mr-2.5 mt-0.5 shrink-0">
-                      <Check className="w-3 h-3 text-secondary" />
-                    </span>
-                    <span className="leading-tight">{skill}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="relative mt-auto">
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {service.techs.map((tech) => (
-                    <span key={tech} className="px-2.5 py-1 bg-gray-50 border border-gray-100 text-xs font-semibold text-gray-500 rounded-full group-hover:border-secondary/30 group-hover:text-secondary transition-colors">
-                      {tech}
-                    </span>
+              <div className="lg:col-span-5">
+                <p className="text-lg leading-relaxed text-gray-700">{service.description}</p>
+                <ul className="mt-4 space-y-1.5">
+                  {service.skills.map((skill) => (
+                    <li key={skill} className="text-base text-gray-600">
+                      <span className="text-secondary font-bold mr-2">—</span>
+                      {skill}
+                    </li>
                   ))}
-                </div>
+                </ul>
+              </div>
+
+              <div className="lg:col-span-2 lg:text-right">
                 <button
                   onClick={scrollToProjects}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-secondary hover:gap-3 transition-all"
+                  className="inline-flex items-center gap-2 font-mono text-sm tracking-wide text-dark underline decoration-secondary decoration-2 underline-offset-8 hover:text-secondary transition-colors"
                 >
-                  Voir des exemples <ArrowRight className="w-4 h-4" />
+                  Exemples
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
             </motion.article>
-          );
-        })}
-      </div>
+          ))}
+        </div>
 
       {/* Bandeau défilant des technologies */}
       <div className="mt-20 relative">
@@ -173,7 +189,8 @@ const Skills = () => {
           })}
         </div>
       </div>
-    </Section>
+      </div>
+    </section>
   );
 };
 
