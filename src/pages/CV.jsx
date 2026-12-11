@@ -1,151 +1,108 @@
 import { useEffect } from 'react';
-import { Mail, Phone, MapPin, Globe } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { ArrowLeft, Download, Expand } from 'lucide-react';
+import Footer from '../components/Footer';
+
+const CV_URL = '/assets/cv-anass-el-rhattas.pdf';
 
 const CV = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'CV - Anass El Rhattas';
   }, []);
 
   return (
-    <div className="bg-gray-100 min-h-screen font-sans text-gray-800 p-4 md:p-8">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="max-w-4xl mx-auto bg-white p-8 md:p-12 shadow-lg"
-      >
-        {/* Header */}
-        <header className="border-b-2 border-gray-800 pb-6 mb-6">
-          <h1 className="text-4xl font-bold text-gray-900 uppercase tracking-wider mb-2">Anass El Rhattas</h1>
-          <h2 className="text-xl font-medium text-gray-600 mb-4">Développeur Full-Stack & Mobile</h2>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-600">
-            <span className="flex items-center"><Mail className="w-4 h-4 mr-2" /> anasselrhattas7@gmail.com</span>
-            <span className="flex items-center"><Phone className="w-4 h-4 mr-2" /> +212 639-011246</span>
-            <span className="flex items-center"><MapPin className="w-4 h-4 mr-2" /> El Jadida, Maroc</span>
-            <span className="flex items-center"><i className="fab fa-linkedin w-4 h-4 mr-2" /> linkedin.com/in/anass-el-rhattas-419696307/</span>
-            <span className="flex items-center"><i className="fab fa-github w-4 h-4 mr-2" /> github.com/AnassElRhattas</span>
-          </div>
-        </header>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Main Column */}
-          <div className="md:col-span-2 space-y-8">
-            
-            {/* Experience */}
-            <section>
-              <h3 className="text-lg font-bold text-gray-900 uppercase border-b border-gray-300 pb-2 mb-4 tracking-wider">Expérience Professionnelle</h3>
-              
-              <div className="mb-6">
-                <div className="flex justify-between items-baseline mb-1">
-                  <h4 className="font-bold text-gray-800">Développeur Mobile (Stagiaire)</h4>
-                  <span className="text-sm font-semibold text-gray-600">Avril 2024 - Juin 2024</span>
-                </div>
-                <div className="text-sm font-medium text-gray-700 mb-2">OCP (Office Chérifien des Phosphates) - Jorf Lasfar</div>
-                <ul className="list-disc list-inside text-sm text-gray-600 space-y-1 ml-1">
-                  <li>Développement d'une application mobile en Flutter pour la gestion des équipements de la laverie MEA.</li>
-                  <li>Implémentation d'une architecture locale (offline-first) pour pallier les problèmes de connectivité.</li>
-                  <li>Intégration du scan de QR Code pour faciliter l'identification du matériel.</li>
-                  <li>Mise en place d'un système d'authentification et de synchronisation des données sécurisé.</li>
-                </ul>
-              </div>
-
-              <div>
-                <div className="flex justify-between items-baseline mb-1">
-                  <h4 className="font-bold text-gray-800">Stage d'Observation en Informatique</h4>
-                  <span className="text-sm font-semibold text-gray-600">Août 2023 - Sept. 2023</span>
-                </div>
-                <div className="text-sm font-medium text-gray-700 mb-2">ONE (Office National de l'Électricité) - Sidi Bennour</div>
-                <ul className="list-disc list-inside text-sm text-gray-600 space-y-1 ml-1">
-                  <li>Immersion dans le département informatique pour comprendre l'infrastructure réseau.</li>
-                  <li>Assistance à la maintenance des systèmes et diagnostic des pannes matérielles.</li>
-                  <li>Observation des méthodes de gestion de la base de données clients internes.</li>
-                </ul>
-              </div>
-            </section>
-
-            {/* Education */}
-            <section>
-              <h3 className="text-lg font-bold text-gray-900 uppercase border-b border-gray-300 pb-2 mb-4 tracking-wider">Formation</h3>
-              
-              <div className="mb-4">
-                <div className="flex justify-between items-baseline mb-1">
-                  <h4 className="font-bold text-gray-800">Diplôme Universitaire de Technologie (DUT)</h4>
-                  <span className="text-sm font-semibold text-gray-600">2022 - 2024</span>
-                </div>
-                <div className="text-sm font-medium text-gray-700">Filière Génie Informatique (GI)</div>
-                <div className="text-sm text-gray-600">École Supérieure de Technologie (EST) - Sidi Bennour</div>
-              </div>
-
-              <div>
-                <div className="flex justify-between items-baseline mb-1">
-                  <h4 className="font-bold text-gray-800">Baccalauréat Sciences Physiques</h4>
-                  <span className="text-sm font-semibold text-gray-600">2021 - 2022</span>
-                </div>
-                <div className="text-sm text-gray-600">Lycée Sidi Bennour (Mention Assez Bien)</div>
-              </div>
-            </section>
-            
-            {/* Projects */}
-            <section>
-              <h3 className="text-lg font-bold text-gray-900 uppercase border-b border-gray-300 pb-2 mb-4 tracking-wider">Projets Significatifs</h3>
-              
-              <div className="space-y-4">
-                <div>
-                  <h4 className="font-bold text-gray-800 text-sm">AgriZeri (React.js, Laravel)</h4>
-                  <p className="text-sm text-gray-600">Système complet de gestion agricole (stocks, facturation, suivi des paiements).</p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-gray-800 text-sm">HamidStoreV2 (React, Firebase)</h4>
-                  <p className="text-sm text-gray-600">Plateforme e-commerce Serverless avec encaissement POS tactile et redirection WhatsApp.</p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-gray-800 text-sm">ChatApp (Django Channels, WebSockets)</h4>
-                  <p className="text-sm text-gray-600">Application de messagerie instantanée en temps réel performante et moderne.</p>
-                </div>
-              </div>
-            </section>
-
-          </div>
-
-          {/* Sidebar */}
-          <div className="space-y-8">
-            
-            {/* Skills */}
-            <section>
-              <h3 className="text-lg font-bold text-gray-900 uppercase border-b border-gray-300 pb-2 mb-4 tracking-wider">Compétences Techniques</h3>
-              
-              <div className="mb-4">
-                <h4 className="font-semibold text-gray-800 text-sm mb-1">Développement Web</h4>
-                <p className="text-sm text-gray-600">React.js, Laravel (PHP), Django (Python), HTML5/CSS3, Tailwind CSS, Bootstrap, Alpine.js</p>
-              </div>
-              <div className="mb-4">
-                <h4 className="font-semibold text-gray-800 text-sm mb-1">Développement Mobile</h4>
-                <p className="text-sm text-gray-600">Flutter, Dart</p>
-              </div>
-              <div className="mb-4">
-                <h4 className="font-semibold text-gray-800 text-sm mb-1">Bases de Données</h4>
-                <p className="text-sm text-gray-600">MySQL, PostgreSQL, Redis, Firebase</p>
-              </div>
-              <div>
-                <h4 className="font-semibold text-gray-800 text-sm mb-1">Outils & Autres</h4>
-                <p className="text-sm text-gray-600">Git/GitHub, Docker, WebSockets, API REST, Postman, Figma, Méthodes Agiles</p>
-              </div>
-            </section>
-
-            {/* Languages */}
-            <section>
-              <h3 className="text-lg font-bold text-gray-900 uppercase border-b border-gray-300 pb-2 mb-4 tracking-wider">Langues</h3>
-              <ul className="text-sm text-gray-600 space-y-2">
-                <li><span className="font-semibold text-gray-800">Arabe :</span> Maternelle</li>
-                <li><span className="font-semibold text-gray-800">Français :</span> Courant</li>
-                <li><span className="font-semibold text-gray-800">Anglais :</span> Technique / Intermédiaire</li>
-              </ul>
-            </section>
-          </div>
+    <div className="bg-white text-dark antialiased min-h-screen flex flex-col">
+      <nav className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
+          <Link to="/" className="group inline-flex items-center gap-2 font-mono text-sm tracking-wide hover:text-secondary transition-colors">
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            Retour au portfolio
+          </Link>
+          <span className="text-xl font-bold tracking-tighter">EL RHATTAS<span className="text-secondary">.</span></span>
         </div>
-      </motion.div>
+      </nav>
+
+      <main className="flex-grow pt-[72px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: 'easeOut' }}>
+            <div className="border-t-2 border-dark pt-4 flex items-baseline justify-between font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gray-500">
+              <span>Annexe — Curriculum vitæ</span>
+              <span className="hidden sm:inline">Document officiel</span>
+              <span>Édition 2026</span>
+            </div>
+
+            <div className="mt-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+              <div>
+                <h1 className="text-5xl sm:text-7xl font-extrabold leading-[1.0] tracking-tight">
+                  Mon <span className="font-serif italic font-medium text-secondary">CV.</span>
+                </h1>
+                <p className="mt-6 text-lg sm:text-xl leading-relaxed text-gray-600 max-w-2xl">
+                  Le document officiel, tel que je l’envoie aux recruteurs.
+                  Lisez-le ici, téléchargez-le, ou ouvrez-le en plein écran.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-4 shrink-0">
+                <a
+                  href={CV_URL}
+                  download="CV-Anass-El-Rhattas.pdf"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 font-bold bg-secondary text-white hover:bg-emerald-600 shadow-lg shadow-secondary/30 transition transform hover:-translate-y-0.5"
+                >
+                  <Download className="w-5 h-5" /> Télécharger le PDF
+                </a>
+                <a
+                  href={CV_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 font-bold border-2 border-dark text-dark hover:bg-dark hover:text-white transition transform hover:-translate-y-0.5"
+                >
+                  <Expand className="w-5 h-5" /> Plein écran
+                </a>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Le vrai CV, intégré dans la page */}
+          <motion.figure
+            initial={{ opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.15, ease: 'easeOut' }}
+            className="mt-14"
+          >
+            <div className="relative">
+              <div className="absolute inset-0 translate-x-3 translate-y-3 border border-secondary/40 pointer-events-none" aria-hidden="true"></div>
+              <div className="relative border border-gray-300 bg-gray-50">
+                <iframe
+                  src={`${CV_URL}#view=FitH`}
+                  title="CV d’Anass El Rhattas (PDF)"
+                  className="w-full h-[75vh] lg:h-[110vh] block"
+                />
+              </div>
+            </div>
+            <figcaption className="mt-4 flex flex-col sm:flex-row items-baseline justify-between gap-2 border-b border-gray-300 pb-4">
+              <span className="text-base text-gray-600">
+                Anass El Rhattas — Développeur Web Full Stack, Master 2 Ingénierie Logicielle.
+              </span>
+              <a
+                href={CV_URL}
+                download="CV-Anass-El-Rhattas.pdf"
+                className="font-mono text-sm tracking-wide underline decoration-secondary decoration-2 underline-offset-8 hover:text-secondary transition-colors shrink-0"
+              >
+                CV-Anass-El-Rhattas.pdf
+              </a>
+            </figcaption>
+          </motion.figure>
+
+          <p className="mt-10 text-center font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gray-500">
+            Stage PFE dès janvier 2027 —{' '}
+            <a href="mailto:anasselrhattas7@gmail.com" className="text-dark underline decoration-secondary decoration-2 underline-offset-8 hover:text-secondary transition-colors normal-case tracking-normal text-sm font-bold">
+              anasselrhattas7@gmail.com
+            </a>
+          </p>
+        </div>
+      </main>
+
+      <Footer />
     </div>
   );
 };
