@@ -198,3 +198,14 @@ html.dark .hero-light-img { opacity:0; transform:scale(1.045); filter:blur(8px) 
 body, section, header, footer, div, a, button, span, p, h1, h2, h3, li {
   transition: background-color .7s ease, color .7s ease, border-color .7s ease;
 }
+
+/* Corrections couleurs mode sombre */
+html.dark .text-gray-800, html.dark .text-gray-900 { color:#e4e4e7 !important; }
+html.dark footer.bg-dark { background-color:#050506 !important; color:#d4d4d8 !important; }
+html.dark .text-emerald-600, html.dark .text-emerald-500 { color:#ff2a3c !important; }
+html.dark .bg-emerald-600, html.dark .bg-emerald-500 { background-color:#e60023 !important; }
+html.dark .bg-emerald-100 { background-color:rgba(230,0,35,.16) !important; }
+html.dark [class*="hover:bg-emerald-600"]:hover { background-color:#c4001f !important; }
+html.dark .border-emerald-400 { border-color:rgba(255,42,60,.6) !important; }
+html.dark .bg-gray-100 { background-color:#141416 !important; }
+html.dark input, html.dark textarea { background-color:#141416 !important; color:#f5f5f7 !important; }
