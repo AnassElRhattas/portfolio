@@ -126,7 +126,14 @@ const Navbar = () => {
             </a>
           </div>
 
-          <div className="lg:hidden">
+          <div className="lg:hidden flex items-center gap-1">
+            <button
+              onClick={() => setDark(!dark)}
+              aria-label={dark ? 'Passer en mode clair' : 'Passer en mode sombre'}
+              className="w-11 h-11 rounded-full flex items-center justify-center text-gray-700 hover:text-secondary hover:bg-secondary/10 transition-all"
+            >
+              {dark ? <Sun size={22} /> : <Moon size={22} />}
+            </button>
             <button
               className="text-gray-700 hover:text-secondary transition p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -175,13 +182,6 @@ const Navbar = () => {
                     )
                   )
                 )}
-                <button
-                  onClick={() => setDark(!dark)}
-                  className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-gray-200 text-gray-700 font-semibold"
-                >
-                  {dark ? <Sun size={19} /> : <Moon size={19} />}
-                  {dark ? 'Mode clair' : 'Mode sombre'}
-                </button>
                 <a href="mailto:anasselrhattas6@gmail.com" className="mt-2 text-center px-5 py-3 rounded-full bg-dark text-white font-semibold shadow-lg">
                   Contactez-moi
                 </a>
