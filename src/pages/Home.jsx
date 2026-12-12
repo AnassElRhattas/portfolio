@@ -13,11 +13,19 @@ const Home = () => {
   const { hash } = useLocation();
 
   useEffect(() => {
+    // Le navigateur ne doit pas restaurer l'ancienne position de défilement :
+    // au lancement, on arrive toujours en haut de la page.
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
     if (hash) {
       const element = document.getElementById(hash.substring(1));
       if (element) {
         setTimeout(() => {
           element.scrollIntoView({ behavior: 'smooth' });
+          // On nettoie l'ancre de l'adresse : un rechargement repartira en haut,
+          // au lieu de revenir à la section (ex. Partenaires).
+          window.history.replaceState(null, '', window.location.pathname);
         }, 100);
       }
     } else {

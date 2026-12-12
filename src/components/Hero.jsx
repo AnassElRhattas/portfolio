@@ -15,21 +15,27 @@ const Hero = () => {
     <section id="hero" className="relative bg-white text-dark pt-[72px]">
       <div className="relative lg:h-[calc(100vh-72px)] lg:min-h-[580px] overflow-hidden flex flex-col">
       {/* Image plein écran, entière — paysage sur desktop, verticale sur petit écran */}
-      <motion.img
+      <img
         src="/assets/hero-light.jpg"
         alt="Anass El Rhattas, développeur Full Stack — Portfolio"
-        initial={{ opacity: 0, scale: 1.04 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, ease: 'easeOut' }}
-        className="hidden lg:block w-full lg:absolute lg:inset-0 lg:h-full object-cover object-center select-none"
+        className="hero-light-img hidden lg:block w-full lg:absolute lg:inset-0 lg:h-full object-cover object-center select-none"
       />
-      <motion.img
+      <img
         src="/assets/hero-mobile.jpg"
         alt="Anass El Rhattas, développeur Full Stack — Portfolio"
-        initial={{ opacity: 0, scale: 1.04 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, ease: 'easeOut' }}
-        className="lg:hidden w-full h-auto select-none"
+        className="hero-light-img lg:hidden w-full h-auto select-none"
+      />
+
+      <img
+        src="/assets/hero-dark.jpg"
+        alt="Anass El Rhattas, développeur Full Stack — Portfolio, thème sombre néon rouge"
+        className="hero-dark-img hidden lg:block absolute inset-0 w-full h-full object-cover object-center select-none"
+      />
+
+      <img
+        src="/assets/hero-dark-mobile.jpg"
+        alt="Anass El Rhattas, développeur Full Stack — Portfolio, thème sombre néon rouge"
+        className="hero-dark-mobile-img lg:hidden absolute top-0 left-0 w-full h-auto select-none"
       />
 
       <div className="hidden lg:block flex-1"></div>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Moon, Sun } from 'lucide-react';
 
 const navLinks = [
   { name: 'Accueil', id: 'hero' },
@@ -15,6 +15,14 @@ const navLinks = [
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [dark, setDark] = useState(() => {
+    try { return localStorage.getItem('theme') === 'dark'; } catch { return false; }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  }, [dark]);
   const [activeSection, setActiveSection] = useState('hero');
   const location = useLocation();
   const navigate = useNavigate();
@@ -103,6 +111,13 @@ const Navbar = () => {
                 )
               )
             )}
+            <button
+              onClick={() => setDark(!dark)}
+              aria-label={dark ? 'Passer en mode clair' : 'Passer en mode sombre'}
+              className="ml-1 w-11 h-11 rounded-full flex items-center justify-center text-gray-700 hover:text-secondary hover:bg-secondary/10 transition-all"
+            >
+              {dark ? <Sun size={21} /> : <Moon size={21} />}
+            </button>
             <a
               href="mailto:anasselrhattas6@gmail.com"
               className="ml-2 px-5 py-2.5 rounded-full bg-dark text-white font-semibold hover:bg-secondary shadow-lg transition-all transform hover:-translate-y-0.5"
@@ -160,6 +175,13 @@ const Navbar = () => {
                     )
                   )
                 )}
+                <button
+                  onClick={() => setDark(!dark)}
+                  className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-gray-200 text-gray-700 font-semibold"
+                >
+                  {dark ? <Sun size={19} /> : <Moon size={19} />}
+                  {dark ? 'Mode clair' : 'Mode sombre'}
+                </button>
                 <a href="mailto:anasselrhattas6@gmail.com" className="mt-2 text-center px-5 py-3 rounded-full bg-dark text-white font-semibold shadow-lg">
                   Contactez-moi
                 </a>

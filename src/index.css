@@ -143,3 +143,58 @@
   0% { background-position: 0% center; }
   100% { background-position: 200% center; }
 }
+
+/* ============ MODE SOMBRE — thème néon rouge de l'image dark ============ */
+html.dark body { background:#070708; color:#f3f4f6; }
+html.dark ::selection { background:rgba(230,0,35,.35); color:#fff; }
+html.dark ::-webkit-scrollbar-thumb { background:#7f1d1d; }
+
+/* Fonds clairs -> noir profond */
+html.dark .bg-white, html.dark .bg-primary { background-color:#0a0a0c !important; }
+html.dark [class*="bg-white/"] { background-color:rgba(12,12,14,.92) !important; }
+html.dark .bg-gray-50 { background-color:#141416 !important; }
+html.dark .bg-emerald-50, html.dark [class*="bg-emerald-50"] { background-color:rgba(230,0,35,.08) !important; }
+html.dark [class*="hover:bg-emerald-50"]:hover { background-color:rgba(230,0,35,.10) !important; }
+html.dark [class*="bg-secondary/10"] { background-color:rgba(230,0,35,.14) !important; }
+html.dark [class*="hover:bg-secondary/10"]:hover { background-color:rgba(230,0,35,.16) !important; }
+
+/* Textes */
+html.dark .text-dark { color:#f5f5f7 !important; }
+html.dark .text-gray-700, html.dark .text-gray-600 { color:#d4d4d8 !important; }
+html.dark .text-gray-500 { color:#a1a1aa !important; }
+html.dark .text-gray-400, html.dark .text-gray-300 { color:#8b8b93 !important; }
+
+/* Accent émeraude -> rouge néon */
+html.dark .text-secondary { color:#ff2a3c !important; }
+html.dark .bg-secondary { background-color:#e60023 !important; }
+html.dark [class*="hover:bg-secondary"]:hover { background-color:#e60023 !important; }
+html.dark [class*="hover:text-secondary"]:hover { color:#ff2a3c !important; }
+html.dark [class*="border-secondary"] { border-color:rgba(255,42,60,.55) !important; }
+html.dark [class*="decoration-secondary"] { text-decoration-color:#ff2a3c !important; }
+html.dark [class*="shadow-secondary"] { box-shadow:0 10px 30px rgba(230,0,35,.35) !important; }
+html.dark [class*="focus-within:border-secondary"]:focus-within { border-color:#ff2a3c !important; }
+
+/* Filets et bordures */
+html.dark .border-gray-100, html.dark .border-gray-200, html.dark .border-gray-300 { border-color:#26262b !important; }
+html.dark .border-dark { border-color:#f5f5f7 !important; }
+html.dark .divide-gray-200 > * + * { border-color:#26262b !important; }
+html.dark [class*="ring-gray-100"] { --tw-ring-color:#26262b !important; }
+
+/* Boutons sombres -> clair, barre d'actions */
+html.dark .bg-dark { background-color:#f5f5f7 !important; color:#0a0a0c !important; }
+html.dark [class*="hover:bg-dark"]:hover { background-color:#f5f5f7 !important; color:#0a0a0c !important; }
+html.dark .shadow-2xl { box-shadow:0 25px 50px rgba(230,0,35,.14) !important; }
+
+/* Images hero : fondu croisé animé entre clair et sombre */
+.hero-light-img, .hero-dark-img, .hero-dark-mobile-img {
+  transition: opacity .95s ease, transform 1.25s cubic-bezier(.2,.8,.2,1), filter .95s ease;
+  will-change: opacity, transform, filter;
+}
+.hero-dark-img, .hero-dark-mobile-img { opacity:0; transform:scale(1.07); filter:blur(10px) brightness(.55); pointer-events:none; }
+html.dark .hero-dark-img, html.dark .hero-dark-mobile-img { opacity:1; transform:scale(1); filter:blur(0) brightness(1); }
+html.dark .hero-light-img { opacity:0; transform:scale(1.045); filter:blur(8px) brightness(.65); }
+
+/* Le reste du site change de thème en douceur aussi */
+body, section, header, footer, div, a, button, span, p, h1, h2, h3, li {
+  transition: background-color .7s ease, color .7s ease, border-color .7s ease;
+}
